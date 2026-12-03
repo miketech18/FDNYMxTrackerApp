@@ -7,9 +7,16 @@ import { measureTargets, describeTarget } from './tap-targets.mjs'
 const root = resolve('dist')
 const server = createServer(async (req, res) => {
   try {
-    let path = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname)
+    const { pathname } = new URL(req.url, 'http://localhost')
+    let path = resolve(root, '.' + pathname)
     if (!path.startsWith(root)) { res.writeHead(403); res.end(); return }
-    try { if ((await stat(path)).isDirectory()) path = resolve(path, 'index.html') } catch { path = resolve(root, 'index.html') }
+    try {
+      if ((await stat(path)).isDirectory()) {
+        // Match GitHub Pages: a folder URL without its trailing slash is a 301 to the slashed URL.
+        if (!pathname.endsWith('/')) { res.writeHead(301, { Location: pathname + '/' }); res.end(); return }
+        path = resolve(path, 'index.html')
+      }
+    } catch { path = resolve(root, 'index.html') }
     const contents = await readFile(path)
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' }
     res.writeHead(200, { 'Content-Type': types[extname(path)] || 'application/octet-stream' }); res.end(contents)
@@ -55,8 +62,9 @@ try {
   await page.keyboard.press('Escape')
   check('Screenshot zoom closes on Escape', await page.getByRole('dialog').count() === 0)
   // GitHub Pages serves guides at a trailing-slash URL; the title must still name the guide.
-  await page.goto(base + '/guides/share-calendar/')
+  await page.goto(base + '/guides/share-calendar')
   await page.locator('.guide-step').first().waitFor()
+  check('Folder URL redirects to trailing slash, like GitHub Pages', page.url().endsWith('/guides/share-calendar/'))
   check('Guide title survives trailing slash', (await page.title()).startsWith('Share your calendar with family'))
   await page.goto(base + '/guides')
   await page.getByRole('textbox', { name: 'Search how-to guides' }).fill('mutuals')
