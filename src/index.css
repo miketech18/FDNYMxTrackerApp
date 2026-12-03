@@ -84,9 +84,6 @@ h1, h2, h3, p { margin: 0; }
 .hero-tags { display: flex; align-items: center; gap: 23px; margin-top: 17px; }
 .hero-tags > span { display: flex; align-items: center; gap: 7px; font-size: 10px; color: #8b9aaa; }
 .hero-tags svg { color: #b49147; }
-.explore-link { display: inline-flex; align-items: center; gap: 17px; min-height: 24px; font-size: 11px; font-weight: 600; margin-top: 21px; color: #e2e1db; }
-.explore-link svg { color: var(--brass); transition: transform .2s; }
-.explore-link:hover svg { transform: translateY(3px); }
 .hero-trust { display: flex; align-items: center; gap: 21px; border-top: 1px solid #ffffff0c; min-height: 46px; color: #778898; font-size: 9px; letter-spacing: .1px; }
 .hero-trust > span:not(.trust-separator) { display: flex; gap: 7px; align-items: center; }
 .hero-trust svg { color: #9c8965; }
@@ -147,8 +144,6 @@ h1, h2, h3, p { margin: 0; }
 .guide-card-bottom > span { display: flex; align-items: center; gap: 13px; font-size: 10px; color: #e9e4d8; font-weight: 500; }
 .guide-card-bottom > span svg { color: var(--brass); }
 .guide-card-bottom small { font-size: 9px; color: #77899a; }
-.more-guides-note { color: #6f8092; font-size: 9px; display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 21px; }
-.more-guides-note svg { color: #948465; }
 .features-section { border-top: 1px solid var(--line); padding: 65px 0; }
 .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .feature-item { padding: 6px 28px 7px; border-left: 1px solid var(--line); }
@@ -459,7 +454,6 @@ h1, h2, h3, p { margin: 0; }
   .hero-tags { gap: 23px; margin-top: 15px; }
   .hero-tags > span { font-size: 9px; gap: 6px; }
   .hero-tags svg { width: 14px; }
-  .explore-link { margin-top: 23px; font-size: 10px; }
   .hero-section { background: radial-gradient(ellipse 100% 64% at 80% 65%, #1b3448, #0d1721 51%, #080c12 95%); }
   .hero-carousel { max-width: 440px; margin: 17px auto 0; }
   .phone-stage { height: 365px; }
@@ -495,7 +489,6 @@ h1, h2, h3, p { margin: 0; }
   .guide-card > p { font-size: 12px; max-width: 100%; }
   .guide-card-bottom > span { font-size: 11px; }
   .guide-card-bottom small { display: inline; font-size: 9px; }
-  .more-guides-note { font-size: 8px; gap: 6px; text-align: center; }
   .features-section { padding: 44px 0; }
   .feature-grid { row-gap: 27px; }
   .feature-item { padding-inline: 17px; }
