@@ -95,7 +95,7 @@ h1, h2, h3, p { margin: 0; }
 .hero-features .trust-separator { height: 18px; align-self: center; background: #ffffff18; }
 .hero-carousel { min-width: 0; width: 100%; position: relative; padding-top: 8px; }
 .phone-stage { height: 397px; position: relative; perspective: 1200px; touch-action: pan-y; }
-.phone { position: absolute; top: 50%; left: 50%; width: 183px; transition: opacity .4s; }
+.phone { position: absolute; top: 50%; left: 50%; width: 183px; transition: transform .6s cubic-bezier(.22, .8, .3, 1), filter .6s ease, opacity .6s ease; }
 .phone-frame { position: relative; padding: 7px; border: 1px solid #697582; border-radius: 32px; background: linear-gradient(140deg, #5c6671, #10161e 34%, #3a4550 73%, #12191e); box-shadow: 0 24px 40px #0008, inset 0 0 0 2px #c8d3dd16; }
 .phone-frame::after { content: ''; position: absolute; left: -3px; top: 25%; width: 3px; height: 21px; border-radius: 2px 0 0 2px; background: #46515e; box-shadow: 0 31px #46515e, 0 48px #46515e; }
 .phone-frame img { width: 100%; display: block; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 25px; background: #0d1016; user-select: none; }
@@ -105,6 +105,7 @@ h1, h2, h3, p { margin: 0; }
 .phone-position-1 { transform: translate(-50%, -50%) translateX(116px) scale(.82) rotate(5deg); z-index: 3; filter: brightness(.67); }
 .phone-position--2 { transform: translate(-50%, -50%) translateX(-204px) scale(.65) rotate(-9deg); z-index: 2; filter: brightness(.4); opacity: .65; }
 .phone-position-2 { transform: translate(-50%, -50%) translateX(204px) scale(.65) rotate(9deg); z-index: 1; filter: brightness(.4); opacity: .65; }
+.phone.is-hidden { opacity: 0; pointer-events: none; }
 .carousel-controls { width: 330px; max-width: 100%; margin: 15px auto 0; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 6; }
 .carousel-controls > button { width: 31px; height: 31px; display: flex; align-items: center; justify-content: center; background: #14212b9e; border: 1px solid #ffffff1d; color: #afb9c2; border-radius: 50%; transition: background .2s, color .2s; }
 .carousel-controls > button:hover { background: #ce1126; color: white; }

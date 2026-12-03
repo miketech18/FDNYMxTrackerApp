@@ -21,9 +21,10 @@ export function PhoneCarousel() {
   const move = (direction: number) => setActive((previous) => (previous + direction + screens.length) % screens.length)
   return <div className="hero-carousel" aria-roledescription="carousel" aria-label="Inside FDNY Mutual Tracker">
     <div className="phone-stage" onTouchStart={e => { touchStart.current = e.touches[0].clientX }} onTouchEnd={e => { if (touchStart.current !== null) { const difference = touchStart.current - e.changedTouches[0].clientX; if (Math.abs(difference) > 35) move(difference > 0 ? 1 : -1); touchStart.current = null } }}>
-      {[-2, -1, 0, 1, 2].map(position => {
-        const screen = position === -2 && active === 0 ? { id: 7, label: 'Mutual tracking' } : position === -1 && active === 0 ? { id: 8, label: 'Home screen widgets' } : position === 1 && active === 0 ? { id: 10, label: 'Post an open mutual' } : position === 2 && active === 0 ? { id: 11, label: 'App settings' } : screens[(active + position + screens.length) % screens.length]
-        return <div key={`${position}-${screen.id}`} className={`phone phone-position-${position}`} aria-hidden={position !== 0}><div className="phone-frame"><div className="phone-notch" /><img src={`/images/screen-${screen.id}.webp`} alt={screen.label} draggable="false" /></div></div>
+      {[-3, -2, -1, 0, 1, 2, 3].map(position => {
+        const screen = screens[(active + position + screens.length) % screens.length]
+        const slot = Math.max(-2, Math.min(2, position))
+        return <div key={screen.id} className={`phone phone-position-${slot}${Math.abs(position) === 3 ? ' is-hidden' : ''}`} aria-hidden={position !== 0}><div className="phone-frame"><div className="phone-notch" /><img src={`/images/screen-${screen.id}.webp`} alt={screen.label} draggable="false" /></div></div>
       })}
     </div>
     <div className="carousel-controls"><button onClick={() => move(-1)} aria-label="Previous app screenshot"><ArrowLeft size={16} /></button><div className="carousel-center"><p aria-live="polite"><span className="sr-only">{`Screen ${active + 1} of ${screens.length}: `}</span>{screens[active].label}</p><div className="carousel-dots" aria-hidden="true">{screens.map((screen, index) => <span key={screen.id} className={active === index ? 'active' : ''} />)}</div></div><button onClick={() => move(1)} aria-label="Next app screenshot"><ArrowRight size={16} /></button></div>
