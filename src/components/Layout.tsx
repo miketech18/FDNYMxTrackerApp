@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, ChevronDown, MessageSquare, ShieldCheck } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronDown, MessageSquare, Play, ShieldCheck } from 'lucide-react'
 import { guides } from '../lib/guides'
 
 declare global {
@@ -42,7 +42,7 @@ export function Header({ onFeedback, showAnnouncement = true }: { onFeedback: ()
   return <>{showAnnouncement && <AnnouncementBanner />}<header className="site-header"><div className="container header-inner">
     <Link to="/" className="brand" aria-label="FDNY Mutual Tracker home"><img src="/images/app-icon.webp" alt="FDNY Mutual Tracker emblem" /><span className="brand-wordmark">FDNY <span>MUTUAL TRACKER</span><small>BUILT FOR THE FIREHOUSE.</small></span></Link>
     <nav className="header-actions" aria-label="Main navigation">
-      <span className="release-badge">v4.17.0</span>
+      <Link to="/shorts" className="guide-nav-button shorts-nav"><Play size={17} /><span>Video Shorts</span></Link>
       <div className="guide-nav" ref={ref}>
         <button ref={trigger} className={`guide-nav-button ${open ? 'is-open' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="guide-dropdown"><BookOpen size={17} /><span>How-to guides</span><ChevronDown size={15} className={open ? 'rotated' : ''} /></button>
         {open && <div className="guide-dropdown" id="guide-dropdown"><div className="dropdown-heading">A LITTLE HELP. A LOT MORE FROM YOUR APP.</div>{guides.map(guide => <Link key={guide.slug} to={`/guides/${guide.slug}`} onClick={() => setOpen(false)} className="dropdown-guide"><guide.icon size={21} /><span><strong>{guide.shortTitle}</strong><small>{guide.category} <span>·</span> {guide.time}</small></span><ArrowRight size={16} /></Link>)}<Link to="/guides" onClick={() => setOpen(false)} className="dropdown-all">Explore all how-to guides <ArrowRight size={16} /></Link><p>One home for every guide. More on the way.</p></div>}
@@ -75,5 +75,5 @@ export function DownloadBar() {
   return <aside className={`download-bar${covered ? ' is-hidden' : ''}`} aria-label="Download the app" aria-hidden={covered || undefined}><div className="container download-inner"><div className="download-brand"><img src="/images/app-icon.webp" alt="" /><span><strong>Your next tour. All squared away.</strong><small>FDNY Mutual Tracker · iOS & Android</small></span></div><StoreButtons /></div></aside>
 }
 export function Footer({ onFeedback }: { onFeedback: () => void }) {
-  return <footer className="site-footer"><div className="container"><div className="footer-top"><Link to="/" className="footer-name">FDNY <span>MUTUAL TRACKER</span></Link><div><Link to="/guides">How-to guides</Link><button onClick={onFeedback}>Send feedback</button><a href="https://miketech18.github.io/fdny-mutual-tracker-privacy/legal.html#privacy" target="_blank" rel="noreferrer">Privacy</a><a href="https://miketech18.github.io/fdny-mutual-tracker-privacy/legal.html#terms" target="_blank" rel="noreferrer">Terms</a></div></div><div className="footer-bottom"><p>© 2026 FDNY Mutual Tracker. Built by an active FDNY firefighter.<br />Not affiliated with the FDNY or the City of New York.</p><span><ShieldCheck size={16} /> Your calendar. Your data.</span></div></div></footer>
+  return <footer className="site-footer"><div className="container"><div className="footer-top"><Link to="/" className="footer-name">FDNY <span>MUTUAL TRACKER</span></Link><div><Link to="/guides">How-to guides</Link><button onClick={onFeedback}>Send feedback</button><a href="https://miketech18.github.io/fdny-mutual-tracker-privacy/legal.html#privacy" target="_blank" rel="noreferrer">Privacy</a><a href="https://miketech18.github.io/fdny-mutual-tracker-privacy/legal.html#terms" target="_blank" rel="noreferrer">Terms</a></div></div><div className="footer-bottom"><p>© 2026 FDNY Mutual Tracker. Built by an active FDNY firefighter.<br />Not affiliated with the FDNY or the City of New York.</p><span><ShieldCheck size={16} /> Your calendar. Your data.</span></div><div className="footer-version"><span className="release-badge">v4.17.0</span></div></div></footer>
 }

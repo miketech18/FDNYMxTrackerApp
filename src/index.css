@@ -765,7 +765,6 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* Video Shorts page */
-.shorts-cta { margin-top: 26px; }
 .shorts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .short-card { display: flex; flex-direction: column; gap: 14px; }
 .short-frame { aspect-ratio: 9 / 16; border: 1px solid #ffffff16; border-radius: 9px; overflow: hidden; background: #0a1018; }
@@ -774,3 +773,6 @@ h1, h2, h3, p { margin: 0; }
 .short-card h2 svg { color: var(--brass); }
 @media (max-width: 900px) { .shorts-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .shorts-grid { grid-template-columns: 1fr; } }
+
+.shorts-nav { text-decoration: none; }
+.footer-version { margin-top: 22px; }
