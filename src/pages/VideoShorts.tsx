@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Play } from 'lucide-react'
 const shorts = [
   { slug: 'get-into-the-job-kid', title: 'GTA6 - Get into the job, Kid!' },
   { slug: 'throw-phone', title: 'Throw Phone' },
-  { slug: 'chauffer-panic', title: 'Chauffer Panic' },
+  { slug: 'chauffer-panic', title: 'Chauffeur Panic' },
   { slug: 'shes-on-the-list', title: "She's on the list" },
   { slug: 'hot-hallway', title: 'Hot Hallway' },
   { slug: 'gta6-v1', title: 'GTA6 - v1 (720p cut)' },

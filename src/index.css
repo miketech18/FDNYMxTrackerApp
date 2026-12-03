@@ -702,12 +702,6 @@ h1, h2, h3, p { margin: 0; }
 .msot-guide__footer-action p { margin-top: 5px; color: #8594a2; font-size: 10px; }
 .msot-guide__footer-action button { display: inline-flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid #d6a84b50; border-radius: 4px; color: var(--msot-paper); background: transparent; font-size: 10px; }
 .msot-guide__footer-action button:hover { border-color: var(--msot-brass); background: #d6a84b0b; }
-.msot-guide__dialog-overlay { position: fixed; z-index: 80; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: #020508e8; backdrop-filter: blur(9px); }
-.msot-guide__dialog { position: relative; display: flex; flex-direction: column; align-items: center; width: min(1080px, 95vw); max-height: calc(100dvh - 48px); }
-.msot-guide__dialog > p { align-self: flex-start; margin-bottom: 10px; color: #aab4bd; font-size: 10px; }
-.msot-guide__dialog > button { position: fixed; top: 20px; right: 22px; z-index: 1; display: flex; align-items: center; justify-content: center; width: 43px; height: 43px; border: 1px solid #ffffff42; border-radius: 50%; color: white; background: #111b25; }
-.msot-guide__dialog > button:hover { border-color: var(--msot-brass); }
-.msot-guide__dialog > img { display: block; max-width: 100%; max-height: calc(100dvh - 82px); border: 1px solid #ffffff2b; border-radius: 8px; object-fit: contain; box-shadow: 0 30px 90px #000a; }
 
 @media (max-width: 1000px) {
   .msot-guide__hero-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 35px; }
@@ -751,8 +745,6 @@ h1, h2, h3, p { margin: 0; }
   .msot-guide__footer-action { align-items: flex-start; flex-wrap: wrap; padding: 22px 20px; }
   .msot-guide__footer-action div { min-width: calc(100% - 45px); }
   .msot-guide__footer-action button { margin-left: 39px; }
-  .msot-guide__dialog-overlay { padding: 14px; }
-  .msot-guide__dialog > button { top: 13px; right: 13px; }
 }
 
 @media (max-width: 700px) {
