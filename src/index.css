@@ -92,7 +92,7 @@ h1, h2, h3, p { margin: 0; }
 .hero-trust svg { color: #9c8965; }
 .trust-separator { width: 1px; height: 11px; background: #ffffff1a; }
 .hero-trust .trust-right { margin-left: auto; font-size: 8px; letter-spacing: 1.8px; color: #627888; }
-.hero-features { gap: 0; justify-content: center; flex-wrap: wrap; color: #d6dde6; font-size: 10px; font-weight: 600; letter-spacing: .2px; }
+.hero-features { gap: 0; justify-content: center; flex-wrap: wrap; color: #d6dde6; font-size: 13px; font-weight: 600; letter-spacing: .2px; }
 .hero-features > span:not(.trust-separator) { padding: 10px 14px; gap: 8px; }
 .hero-features svg { color: var(--brass); }
 .hero-features .trust-separator { height: 18px; align-self: center; background: #ffffff18; }
@@ -412,7 +412,7 @@ h1, h2, h3, p { margin: 0; }
   .carousel-controls { width: 270px; }
   .hero-trust { font-size: 8px; gap: 14px; }
   .hero-trust .trust-right { font-size: 6px; }
-  .hero-features { font-size: 9px; }
+  .hero-features { font-size: 12px; }
   .hero-features > span:not(.trust-separator) { padding: 9px 14px; }
   .quick-help-grid { gap: 12px; grid-template-columns: 1fr 1fr; }
   .feedback-card, .guide-card { padding: 17px; }
@@ -473,7 +473,7 @@ h1, h2, h3, p { margin: 0; }
   .hero-trust > .trust-right:not(.trust-separator) { display: none; }
   .hero-trust > span:not(.trust-separator) { gap: 5px; }
   .hero-trust svg { width: 12px; }
-  .hero-features { font-size: 8px; min-height: 52px; }
+  .hero-features { font-size: 11px; min-height: 52px; }
   .hero-features > span:not(.trust-separator) { padding: 8px 10px; gap: 6px; }
   .hero-features svg { width: 13px; height: 13px; }
   .quick-help-section { padding-top: 29px; padding-bottom: 25px; scroll-margin-top: 84px; }
@@ -769,6 +769,9 @@ h1, h2, h3, p { margin: 0; }
 .short-card { display: flex; flex-direction: column; gap: 14px; }
 .short-frame { aspect-ratio: 9 / 16; border: 1px solid #ffffff16; border-radius: 9px; overflow: hidden; background: #0a1018; }
 .short-frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: #0a1018; }
+.guide-video { margin: 0 0 40px; }
+.guide-video video { display: block; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; border: 1px solid #ffffff16; border-radius: 9px; background: #0a1018; object-fit: contain; }
+.guide-video figcaption { font-size: 12px; color: #758a9d; margin-top: 10px; }
 .short-card h2 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--cream); }
 .short-card h2 svg { color: var(--brass); }
 @media (max-width: 900px) { .shorts-grid { grid-template-columns: repeat(2, 1fr); } }
