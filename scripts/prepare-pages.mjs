@@ -64,6 +64,12 @@ const routes = [
     description: 'Scan your Overtime Equalization Report, read the projected MSOT, and reconcile the report against your calendar.',
   },
   {
+    file: 'shorts/index.html',
+    path: '/shorts',
+    title: 'Video Shorts · FDNY Mutual Tracker',
+    description: 'Short videos from FDNY Mutual Tracker: watch quick clips about the app.',
+  },
+  {
     file: '404.html',
     path: '/',
     title: 'Page not found · FDNY Mutual Tracker',
@@ -79,6 +85,7 @@ const routeFiles = [
   'guides/share-calendar/index.html',
   'guides/send-mxp-mutuals/index.html',
   'guides/overtime-equalization/index.html',
+  'shorts/index.html',
   'how-to-share-calendar.html',
   'Send-MxP-Mutuals.html',
   'how-to-overtime-equalization.html',
