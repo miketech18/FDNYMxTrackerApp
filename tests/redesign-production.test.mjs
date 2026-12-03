@@ -152,7 +152,8 @@ test('the overtime equalization guide explains the full scan workflow and expose
   ]) {
     assert.match(overtimeGuide, new RegExp(instruction.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&')))
   }
-  assert.match(overtimeGuide, /aria-modal=["']true["']/)
+  assert.match(overtimeGuide, /<ImageViewer /, 'the guide must use the shared screenshot viewer')
+  assert.match(await read('src/components/ImageViewer.tsx'), /aria-modal=["']true["']/)
 })
 
 test('the overtime equalization guide includes the simulator states and persisted checklist', async () => {

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Clock3, Info, MessageSquare, Search, X, ZoomIn } from 'lucide-react'
 import { guides } from '../lib/guides'
 import { OvertimeEqualizationGuide } from './OvertimeEqualizationGuide'
+import { ImageViewer } from '../components/ImageViewer'
 
 export function Guides({ onFeedback }: { onFeedback: () => void }) {
   const [search, setSearch] = useState('')
@@ -12,20 +13,6 @@ export function Guides({ onFeedback }: { onFeedback: () => void }) {
     <section className="page-hero"><div className="container"><Link to="/" className="back-link"><ArrowLeft size={15} /> Back to the app</Link><p className="eyebrow">YOUR POCKET FIELD GUIDE</p><h1>KNOW YOUR APP.<br /><span className="brass-text">MAKE IT WORK FOR YOU.</span></h1><p>Simple, step-by-step help for the tools you use on the job.<br />All your how-to guides. One place to find them.</p></div></section>
     <section className="guide-library"><div className="container"><div className="library-tools"><div className="category-tabs" aria-label="Filter guides">{['All guides', 'Calendar', 'Mutuals', 'Overtime'].map(item => <button key={item} onClick={() => setCategory(item)} className={item === category ? 'active' : ''} aria-pressed={item === category}>{item}{item === 'All guides' && <span>{guides.length}</span>}</button>)}</div><div className="guide-search"><Search size={18} /><input aria-label="Search how-to guides" placeholder="Find a how-to guide…" value={search} onChange={e => setSearch(e.target.value)} />{search && <button aria-label="Clear search" onClick={() => setSearch('')}><X size={16} /></button>}</div></div><p className="results-count" aria-live="polite">{results.length} {results.length === 1 ? 'guide' : 'guides'} to get you going</p><div className="library-grid">{results.map(guide => <Link key={guide.slug} to={`/guides/${guide.slug}`} className="guide-card library-card"><div className="guide-card-top"><span className="card-icon"><guide.icon size={25} /></span><span className="guide-label">{guide.category.toUpperCase()}</span><ArrowUpRight size={21} /></div><h2>{guide.title}</h2><p>{guide.description}</p><div className="guide-card-bottom"><span>Read the guide <ArrowRight size={17} /></span><small>{guide.time}</small></div></Link>)}</div>{results.length === 0 && <div className="empty-search"><Search size={32} /><h2>NO GUIDE FOUND.</h2><p>Try “calendar” or “mutuals”, or browse all guides.</p><button className="button-outline" onClick={() => { setSearch(''); setCategory('All guides') }}>Show all guides <ArrowRight size={16} /></button></div>}<div className="guide-library-footer"><span className="small-icon"><BookOpen size={24} /></span><div><h3>More know-how is on the way.</h3><p>Have a feature you’d like a guide for? Tell me what would help.</p></div><button onClick={onFeedback} className="button-outline">Suggest a guide <ArrowRight size={16} /></button></div></div></section>
   </>
-}
-
-function ImageViewer({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
-  const closeRef = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    const previous = document.activeElement as HTMLElement
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); if (e.key === 'Tab') { e.preventDefault(); closeRef.current?.focus() } }
-    document.addEventListener('keydown', key)
-    return () => { document.body.style.overflow = overflow; document.removeEventListener('keydown', key); previous?.focus() }
-  }, [onClose])
-  return <div className="modal-overlay image-viewer" role="dialog" aria-modal="true" aria-label={alt} onClick={onClose}><button className="viewer-close" ref={closeRef} onClick={onClose} aria-label="Close screenshot"><X size={24} /></button><img src={src} alt={alt} onClick={e => e.stopPropagation()} /><p>{alt}</p></div>
 }
 
 export function GuidePage({ onFeedback }: { onFeedback: () => void }) {

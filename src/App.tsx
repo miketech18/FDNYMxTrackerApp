@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Header, Footer, DownloadBar } from './components/Layout'
 import { FeedbackModal } from './components/FeedbackModal'
@@ -11,6 +11,8 @@ import { guides } from './lib/guides'
 function AppContent() {
   const [feedback, setFeedback] = useState(() => window.location.hash === '#feedback-section')
   const location = useLocation()
+  // Stable, so FeedbackModal's setup effect (and its abort-on-cleanup) doesn't re-run on navigation.
+  const closeFeedback = useCallback(() => setFeedback(false), [])
   // GitHub Pages redirects /guides/x to /guides/x/, so compare paths without the trailing slash.
   const path = location.pathname.replace(/\/+$/, '') || '/'
   useEffect(() => {
@@ -40,7 +42,7 @@ function AppContent() {
       </main>
       <Footer onFeedback={() => setFeedback(true)} />
       {!isSimulator && <DownloadBar key={`download-${location.pathname}`} />}
-      {feedback && <FeedbackModal onClose={() => setFeedback(false)} context={location.pathname} />}
+      {feedback && <FeedbackModal onClose={closeFeedback} context={location.pathname} />}
     </>
   )
 }

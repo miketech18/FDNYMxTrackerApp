@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeftRight, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, DoorOpen, MapPin, MessageSquare, ShieldCheck, ScanLine, Smartphone } from 'lucide-react'
 import { PhoneCarousel } from '../components/PhoneCarousel'
@@ -10,13 +10,12 @@ const ROTATOR_INTERVAL_MS = 3500
 function useRotator(length: number, interval = ROTATOR_INTERVAL_MS) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
-  const timer = useRef<number | null>(null)
   useEffect(() => {
     if (paused) return
-    timer.current = window.setInterval(() => setIndex(v => (v + 1) % length), interval)
-    return () => { if (timer.current) window.clearInterval(timer.current) }
+    const timer = window.setInterval(() => setIndex(v => (v + 1) % length), interval)
+    return () => window.clearInterval(timer)
   }, [length, interval, paused])
-  return { index, setIndex, paused, setPaused }
+  return { index, setIndex, setPaused }
 }
 
 export function Home({ onFeedback }: { onFeedback: () => void }) {

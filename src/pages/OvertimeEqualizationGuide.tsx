@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type JSX } from 'react'
+import { useEffect, useState, type JSX } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Camera, Check, ChevronDown, Clock3, FileSearch, Info, MessageSquare, ShieldAlert, X, ZoomIn } from 'lucide-react'
+import { ImageViewer } from '../components/ImageViewer'
+import { ArrowLeft, ArrowRight, Camera, Check, ChevronDown, Clock3, FileSearch, Info, MessageSquare, ShieldAlert, ZoomIn } from 'lucide-react'
 
 const checklistStorageKey = 'fdny-howto3-checks'
 const reportHours = 24
@@ -128,39 +129,6 @@ export function PhoneShot({ src, alt, caption, onExpand }: PhoneShotProps): JSX.
     </button>
     <figcaption>{caption}</figcaption>
   </figure>
-}
-
-function ImageDialog({ image, onClose }: { image: { src: string; alt: string }; onClose: () => void }): JSX.Element {
-  const closeRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    const previousFocus = document.activeElement as HTMLElement | null
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-      if (event.key === 'Tab') {
-        event.preventDefault()
-        closeRef.current?.focus()
-      }
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previousOverflow
-      previousFocus?.focus()
-    }
-  }, [onClose])
-
-  return <div className="msot-guide__dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="msot-dialog-title" onClick={onClose}>
-    <div className="msot-guide__dialog" onClick={event => event.stopPropagation()}>
-      <p id="msot-dialog-title">Enlarged guide screenshot</p>
-      <button ref={closeRef} type="button" onClick={onClose} aria-label="Close enlarged screenshot"><X size={23} /></button>
-      <img src={image.src} alt={image.alt} />
-    </div>
-  </div>
 }
 
 export function OvertimeEqualizationGuide({ onFeedback }: { onFeedback: () => void }): JSX.Element {
@@ -364,6 +332,6 @@ export function OvertimeEqualizationGuide({ onFeedback }: { onFeedback: () => vo
         </footer>
       </div>
     </div>
-    {dialog && <ImageDialog image={dialog} onClose={() => setDialog(null)} />}
+    {dialog && <ImageViewer src={dialog.src} alt={dialog.alt} onClose={() => setDialog(null)} />}
   </article>
 }

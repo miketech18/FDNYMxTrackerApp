@@ -24,6 +24,10 @@ export function loadDemo(): DemoState {
     return value
   } catch { return seedDemo() }
 }
+// Paydays are every other Friday (real anchor May 8, 2026); OT periods run Sunday–Saturday from May 10, 2026.
+const daysFrom = (anchor: string, date: string) => Math.round((new Date(`${date}T12:00:00`).valueOf() - new Date(`${anchor}T12:00:00`).valueOf()) / 86400000)
+export const isPayday = (date: string) => daysFrom('2026-09-11', date) % 14 === 0
+export const otPeriodStart = (date: string) => shiftDate('2026-08-30', Math.floor(daysFrom('2026-08-30', date) / 14) * 14)
 export function iso(date: Date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}` }
 export function shiftDate(date: string, days: number) { const d = new Date(`${date}T12:00:00`); d.setDate(d.getDate() + days); return iso(d) }
 export function formatDate(date: string, options: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' }) { return new Date(`${date}T12:00:00`).toLocaleDateString('en-US', options) }

@@ -299,7 +299,9 @@ try {
   await demo.getByLabel('Duration', { exact: true }).fill('30')
   await demo.getByLabel('Duration unit', { exact: true }).selectOption('minutes')
   await demo.getByRole('button', { name: 'Save demo entry' }).click()
-  await demo.locator('.sim-accordion summary').filter({ hasText: 'Sep 6' }).click()
+  await demo.locator('.sim-accordion summary').filter({ hasText: 'Aug 30' }).click()
+  // OT periods start on Sundays aligned to the real May 10 anchor; their pay date lands on a biweekly payday.
+  check('OT period pays on a calendar payday', await demo.getByText('Pay Sep 25, 2026', { exact: false }).isVisible())
   check('Custom overtime duration is reflected in the chip', await demo.locator('.sim-chip').filter({ hasText: 'AR 30m' }).isVisible())
   await demo.getByRole('button', { name: 'Add overtime entry' }).click()
   await demo.getByLabel('Duration', { exact: true }).fill('100')

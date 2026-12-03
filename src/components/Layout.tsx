@@ -3,32 +3,19 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, ChevronDown, Instagram, MessageSquare, Play, ShieldCheck } from 'lucide-react'
 import { guides } from '../lib/guides'
 
-declare global {
-  interface Window { umami?: { track: (event: string) => void } }
-}
-
 export const APP_VERSION = '4.19.0'
 
 const IOS_URL = 'https://apps.apple.com/us/app/fdny-mutual-tracker/id6778679353'
 const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.mauch.fdnyscheduler'
 
-function getStoreUrl(): string {
-  if (typeof navigator === 'undefined') return IOS_URL
-  const ua = navigator.userAgent || ''
-  if (/android/i.test(ua)) return ANDROID_URL
-  if (/iPad|iPhone|iPod/.test(ua)) return IOS_URL
-  return IOS_URL
-}
-
 export function AnnouncementBanner() {
-  const [url] = useState(getStoreUrl)
-  function openLink() { window.open(url, '_blank', 'noopener,noreferrer'); window.umami?.track('click-banner') }
-  return <div className="announcement-banner" role="link" tabIndex={0} onClick={openLink} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') openLink() }}>
+  const url = /android/i.test(navigator.userAgent) ? ANDROID_URL : IOS_URL
+  return <a className="announcement-banner" href={url} target="_blank" rel="noreferrer" data-umami-event="click-banner">
     <div className="container"><p><strong>Latest Additions:</strong> · 24hr full access no payment — Lookup your vacation sets now until 2033 ↗</p></div>
-  </div>
+  </a>
 }
 
-export function Header({ onFeedback, showAnnouncement = true }: { onFeedback: () => void; showAnnouncement?: boolean }) {
+export function Header({ onFeedback }: { onFeedback: () => void }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -41,7 +28,7 @@ export function Header({ onFeedback, showAnnouncement = true }: { onFeedback: ()
   }, [open])
   // The announcement scrolls away with the page; only the nav bar stays pinned, so
   // the sticky header never eats more than one row of the viewport.
-  return <>{showAnnouncement && <AnnouncementBanner />}<header className="site-header"><div className="container header-inner">
+  return <><AnnouncementBanner /><header className="site-header"><div className="container header-inner">
     <Link to="/" className="brand" aria-label="FDNY Mutual Tracker home"><img src="/images/app-icon.webp" alt="FDNY Mutual Tracker emblem" /><span className="brand-wordmark">FDNY <span>MUTUAL TRACKER</span><small>BUILT FOR THE FIREHOUSE.</small></span></Link>
     <nav className="header-actions" aria-label="Main navigation">
       <Link to="/shorts" className="guide-nav-button shorts-nav"><Play size={17} /><span>Video Shorts</span></Link>
@@ -61,7 +48,7 @@ export function PlayIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#45a2fa" d="M3.6 1.8 13.9 12 3.6 22.2c-.37-.2-.6-.6-.6-1.1V2.9c0-.5.23-.9.6-1.1z" /><path fill="#35c576" d="M17.3 8.6 5.2 1.6c-.2-.12-.42-.18-.63-.19L13.9 12l3.4-3.4z" /><path fill="#ffce32" d="m17.3 15.4 3.2-1.85c1.2-.7 1.2-2.4 0-3.1L17.3 8.6 13.9 12z" /><path fill="#f35455" d="M4.57 22.6c.21-.01.43-.07.63-.19l12.1-7L13.9 12z" /></svg>
 }
 export function StoreButtons() {
-  return <div className="store-buttons"><a className="store-button" href="https://apps.apple.com/us/app/fdny-mutual-tracker/id6778679353" target="_blank" rel="noreferrer" data-umami-event="click-app-store"><AppleIcon /><span><small>Download on the</small><strong>App Store</strong></span></a><a className="store-button" href="https://play.google.com/store/apps/details?id=com.mauch.fdnyscheduler" target="_blank" rel="noreferrer" data-umami-event="click-play-store"><PlayIcon /><span><small>GET IT ON</small><strong>Google Play</strong></span></a></div>
+  return <div className="store-buttons"><a className="store-button" href={IOS_URL} target="_blank" rel="noreferrer" data-umami-event="click-app-store"><AppleIcon /><span><small>Download on the</small><strong>App Store</strong></span></a><a className="store-button" href={ANDROID_URL} target="_blank" rel="noreferrer" data-umami-event="click-play-store"><PlayIcon /><span><small>GET IT ON</small><strong>Google Play</strong></span></a></div>
 }
 export function DownloadBar() {
   // Once the in-page download section is on screen the bar is a duplicate CTA, so it steps aside.
