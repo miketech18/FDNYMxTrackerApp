@@ -21,7 +21,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'send-mxp-mutuals', title: 'Send mutuals to your MX partner', shortTitle: 'Send MXP mutuals',
+    slug: 'send-mxp-mutuals', title: 'Send mutuals to your MX partner', shortTitle: 'Send mutuals to your MX partner',
     description: 'Send a set, get approval, and keep both calendars on the same page.',
     category: 'Mutuals', time: '3 min read', icon: ArrowLeftRight, label: 'LESS BACK-AND-FORTH. MORE IN SYNC.',
     intro: 'Choose your mutual sets, send them to your MX partner for approval, and let the app take care of marking their calendar.',
