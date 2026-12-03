@@ -25,6 +25,7 @@ export const guides = [
     description: 'Send a set, get approval, and keep both calendars on the same page.',
     category: 'Mutuals', time: '3 min read', icon: ArrowLeftRight, label: 'LESS BACK-AND-FORTH. MORE IN SYNC.',
     intro: 'Choose your mutual sets, send them to your MX partner for approval, and let the app take care of marking their calendar.',
+    video: { src: '/videos/guides/send-mxp-mutuals.mp4', poster: '/videos/guides/send-mxp-mutuals-poster.jpg', title: 'Watch: sending mutuals to your MX partner' },
     steps: [
       { title: 'Open Month View and pick your sets', text: 'Start in the Calendar tab. Tap the day you want to exchange, then enter the set: First, Second, Inside, or Outsides.', image: '/images/mutual-1788729491787_0nrhy6es0.webp', imageAlt: 'Month view showing marked mutual tours', note: 'Calendar first. The app pulls the tours you send from your existing calendar entries.' },
       { title: 'Go to My Crew → MX Partner', text: 'Tap My Crew in the bottom navigation, then open the MX Partner tab. Confirm your active partner and tap Send MX Partner Mutuals.', image: '/images/mutual-1788729492918_za86km1t1.webp', imageAlt: 'My Crew screen with the Send MX Partner Mutuals button' },
