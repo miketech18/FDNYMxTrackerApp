@@ -11,11 +11,13 @@ import { guides } from './lib/guides'
 function AppContent() {
   const [feedback, setFeedback] = useState(() => window.location.hash === '#feedback-section')
   const location = useLocation()
+  // GitHub Pages redirects /guides/x to /guides/x/, so compare paths without the trailing slash.
+  const path = location.pathname.replace(/\/+$/, '') || '/'
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
-    const guide = guides.find(item => location.pathname === `/guides/${item.slug}`)
-    document.title = location.pathname.replace(/\/$/, '') === '/app-simulator' ? 'App Simulator · FDNY Mutual Tracker' : location.pathname.replace(/\/$/, '') === '/shorts' ? 'Video Shorts · FDNY Mutual Tracker' : guide ? `${guide.title} · FDNY Mutual Tracker` : location.pathname.includes('guides') ? 'How-to Guides · FDNY Mutual Tracker' : 'FDNY Mutual Tracker · Built for our job'
-  }, [location.pathname])
+    const guide = guides.find(item => path === `/guides/${item.slug}`)
+    document.title = path === '/app-simulator' ? 'App Simulator · FDNY Mutual Tracker' : path === '/shorts' ? 'Video Shorts · FDNY Mutual Tracker' : guide ? `${guide.title} · FDNY Mutual Tracker` : path.startsWith('/guides') ? 'How-to Guides · FDNY Mutual Tracker' : 'FDNY Mutual Tracker · Built for our job'
+  }, [path])
 
   const isSimulator = /^\/app-simulator(?:\/|$)/i.test(location.pathname)
 
@@ -37,7 +39,7 @@ function AppContent() {
         </Routes>
       </main>
       <Footer onFeedback={() => setFeedback(true)} />
-      {location.pathname.replace(/\/$/, '') !== '/app-simulator' && <DownloadBar key={`download-${location.pathname}`} />}
+      {!isSimulator && <DownloadBar key={`download-${location.pathname}`} />}
       {feedback && <FeedbackModal onClose={() => setFeedback(false)} context={location.pathname} />}
     </>
   )
