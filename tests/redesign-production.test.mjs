@@ -211,11 +211,9 @@ test('the release version is stated once, in the site header', async () => {
   assert.doesNotMatch(layout, /4\.6\.0/, 'the site must not show version 4.6.0')
 })
 
-test('simulator direct route is explicitly included in the Pages routeFiles list', async () => {
+test('simulator direct route is included in the Pages routes list', async () => {
   const script = await read('scripts/prepare-pages.mjs')
-  const routeList = script.match(/const routeFiles = \[([\s\S]*?)\]/)?.[1]
-  assert.ok(routeList, 'routeFiles must remain an explicit deployment list')
-  assert.match(routeList, /['"]app-simulator\/index\.html['"]/)
+  assert.match(script, /file: ['"]app-simulator\/index\.html['"]/)
 })
 
 test('simulator keeps the viewport clear above the app workspace', async () => {

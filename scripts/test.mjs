@@ -1,29 +1,9 @@
-import { createServer } from 'node:http'
-import { readFile, stat, mkdir } from 'node:fs/promises'
-import { resolve, extname } from 'node:path'
+import { mkdir } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 import { measureTargets, describeTarget } from './tap-targets.mjs'
+import { serveDist } from './serve-dist.mjs'
 
-const root = resolve('dist')
-const server = createServer(async (req, res) => {
-  try {
-    const { pathname } = new URL(req.url, 'http://localhost')
-    let path = resolve(root, '.' + pathname)
-    if (!path.startsWith(root)) { res.writeHead(403); res.end(); return }
-    try {
-      if ((await stat(path)).isDirectory()) {
-        // Match GitHub Pages: a folder URL without its trailing slash is a 301 to the slashed URL.
-        if (!pathname.endsWith('/')) { res.writeHead(301, { Location: pathname + '/' }); res.end(); return }
-        path = resolve(path, 'index.html')
-      }
-    } catch { path = resolve(root, 'index.html') }
-    const contents = await readFile(path)
-    const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' }
-    res.writeHead(200, { 'Content-Type': types[extname(path)] || 'application/octet-stream' }); res.end(contents)
-  } catch { res.writeHead(404); res.end() }
-})
-await new Promise(r => server.listen(0, '127.0.0.1', r))
-const base = `http://127.0.0.1:${server.address().port}`
+const { server, base } = await serveDist()
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] })
 const failures = []
 const check = (name, condition) => { console.log(`${condition ? 'PASS' : 'FAIL'}: ${name}`); if (!condition) failures.push(name) }

@@ -78,27 +78,8 @@ const routes = [
   },
 ]
 
-const routeFiles = [
-  'index.html',
-  'app-simulator/index.html',
-  'guides/index.html',
-  'guides/share-calendar/index.html',
-  'guides/send-mxp-mutuals/index.html',
-  'guides/overtime-equalization/index.html',
-  'shorts/index.html',
-  'how-to-share-calendar.html',
-  'Send-MxP-Mutuals.html',
-  'how-to-overtime-equalization.html',
-  '404.html',
-]
-
+const routeFiles = routes.map(route => route.file)
 const metadataByFile = new Map(routes.map(route => [route.file, route]))
-for (const file of routeFiles) {
-  if (!metadataByFile.has(file)) throw new Error(`No route metadata declared for ${file}`)
-}
-for (const route of routes) {
-  if (!routeFiles.includes(route.file)) throw new Error(`${route.file} has metadata but is not in routeFiles`)
-}
 
 const escapeAttribute = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 

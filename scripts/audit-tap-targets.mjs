@@ -18,11 +18,9 @@
 // The measurement lives in scripts/tap-targets.mjs so this audit and the CI
 // guard cannot disagree about what counts as a target or how big it is.
 
-import { createServer } from 'node:http'
-import { readFile, stat } from 'node:fs/promises'
-import { resolve, extname } from 'node:path'
 import { chromium } from '@playwright/test'
 import { measureTargets, MIN_TARGET } from './tap-targets.mjs'
+import { serveDist } from './serve-dist.mjs'
 
 const MIN = MIN_TARGET
 const ROUTES = (process.env.AUDIT_ROUTES ? process.env.AUDIT_ROUTES.split(',') : ['/', '/guides', '/guides/share-calendar', '/guides/overtime-equalization', '/app-simulator'])
@@ -37,24 +35,9 @@ const VIEWPORTS = process.env.AUDIT_VIEWPORTS
 const hit = (item) => `${Math.round(item.width)}x${Math.round(item.height)}`.padStart(9)
 const layout = (item) => `${Math.round(item.layoutWidth)}x${Math.round(item.layoutHeight)}`.padStart(9)
 
-const root = resolve('dist')
 let server
 let base = process.env.BASE_URL
-
-if (!base) {
-  server = createServer(async (req, res) => {
-    try {
-      let path = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname)
-      if (!path.startsWith(root)) { res.writeHead(403); res.end(); return }
-      try { if ((await stat(path)).isDirectory()) path = resolve(path, 'index.html') } catch { path = resolve(root, 'index.html') }
-      const contents = await readFile(path)
-      const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' }
-      res.writeHead(200, { 'Content-Type': types[extname(path)] || 'application/octet-stream' }); res.end(contents)
-    } catch { res.writeHead(404); res.end() }
-  })
-  await new Promise(r => server.listen(0, '127.0.0.1', r))
-  base = `http://127.0.0.1:${server.address().port}`
-}
+if (!base) ({ server, base } = await serveDist())
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] })
 const findings = []
