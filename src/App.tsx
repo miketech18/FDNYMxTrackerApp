@@ -5,6 +5,7 @@ import { FeedbackModal } from './components/FeedbackModal'
 const AppSimulator = lazy(() => import('./pages/AppSimulator').then(module => ({ default: module.AppSimulator })))
 import { Home } from './pages/Home'
 import { Guides, GuidePage, NotFound } from './pages/Guides'
+import { VideoShorts } from './pages/VideoShorts'
 import { guides } from './lib/guides'
 
 function AppContent() {
@@ -13,7 +14,7 @@ function AppContent() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
     const guide = guides.find(item => location.pathname === `/guides/${item.slug}`)
-    document.title = location.pathname.replace(/\/$/, '') === '/app-simulator' ? 'App Simulator · FDNY Mutual Tracker' : guide ? `${guide.title} · FDNY Mutual Tracker` : location.pathname.includes('guides') ? 'How-to Guides · FDNY Mutual Tracker' : 'FDNY Mutual Tracker · Built for our job'
+    document.title = location.pathname.replace(/\/$/, '') === '/app-simulator' ? 'App Simulator · FDNY Mutual Tracker' : location.pathname.replace(/\/$/, '') === '/shorts' ? 'Video Shorts · FDNY Mutual Tracker' : guide ? `${guide.title} · FDNY Mutual Tracker` : location.pathname.includes('guides') ? 'How-to Guides · FDNY Mutual Tracker' : 'FDNY Mutual Tracker · Built for our job'
   }, [location.pathname])
 
   const isSimulator = /^\/app-simulator(?:\/|$)/i.test(location.pathname)
@@ -27,6 +28,7 @@ function AppContent() {
           <Route path="/" element={<Home onFeedback={() => setFeedback(true)} />} />
           <Route path="/app-simulator" element={<Suspense fallback={<p role="status" className="container">Loading app simulator…</p>}><AppSimulator /></Suspense>} />
           <Route path="/guides" element={<Guides onFeedback={() => setFeedback(true)} />} />
+          <Route path="/shorts" element={<VideoShorts />} />
           <Route path="/guides/:slug" element={<GuidePage key={location.pathname} onFeedback={() => setFeedback(true)} />} />
           <Route path="/how-to-share-calendar.html" element={<Navigate to="/guides/share-calendar" replace />} />
           <Route path="/Send-MxP-Mutuals.html" element={<Navigate to="/guides/send-mxp-mutuals" replace />} />
