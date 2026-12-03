@@ -54,6 +54,10 @@ try {
   check('Screenshot zoom opens', await page.getByRole('dialog').isVisible())
   await page.keyboard.press('Escape')
   check('Screenshot zoom closes on Escape', await page.getByRole('dialog').count() === 0)
+  // GitHub Pages serves guides at a trailing-slash URL; the title must still name the guide.
+  await page.goto(base + '/guides/share-calendar/')
+  await page.locator('.guide-step').first().waitFor()
+  check('Guide title survives trailing slash', (await page.title()).startsWith('Share your calendar with family'))
   await page.goto(base + '/guides')
   await page.getByRole('textbox', { name: 'Search how-to guides' }).fill('mutuals')
   check('Guide search filters', await page.locator('.library-card').count() === 1)
