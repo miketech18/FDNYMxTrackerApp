@@ -7,6 +7,8 @@ declare global {
   interface Window { umami?: { track: (event: string) => void } }
 }
 
+export const APP_VERSION = '4.19.0'
+
 const IOS_URL = 'https://apps.apple.com/us/app/fdny-mutual-tracker/id6778679353'
 const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.mauch.fdnyscheduler'
 
@@ -75,5 +77,5 @@ export function DownloadBar() {
   return <aside className={`download-bar${covered ? ' is-hidden' : ''}`} aria-label="Download the app" aria-hidden={covered || undefined}><div className="container download-inner"><div className="download-brand"><img src="/images/app-icon.webp" alt="" /><span><strong>Your next tour. All squared away.</strong><small>FDNY Mutual Tracker · iOS & Android</small></span></div><StoreButtons /></div></aside>
 }
 export function Footer({ onFeedback }: { onFeedback: () => void }) {
-  return <footer className="site-footer"><div className="container"><div className="footer-top"><Link to="/" className="footer-name">FDNY <span>MUTUAL TRACKER</span></Link><div><Link to="/guides">How-to guides</Link><button onClick={onFeedback}>Send feedback</button><a href="https://miketech18.github.io/fdny-mutual-tracker-privacy/legal.html#privacy" target="_blank" rel="noreferrer">Privacy</a><a href="https://miketech18.github.io/fdny-mutual-tracker-privacy/legal.html#terms" target="_blank" rel="noreferrer">Terms</a><a href="https://instagram.com/FDNYMutualTracker" target="_blank" rel="noreferrer" data-umami-event="click-instagram" aria-label="FDNY Mutual Tracker on Instagram"><Instagram size={16} /> Instagram</a></div></div><div className="footer-bottom"><p>© 2026 FDNY Mutual Tracker. Built by an active FDNY firefighter.<br />Not affiliated with the FDNY or the City of New York.</p><span><ShieldCheck size={16} /> Your calendar. Your data.</span></div><div className="footer-version"><span className="release-badge">v4.19.0</span></div></div></footer>
+  return <footer className="site-footer"><div className="container"><div className="footer-top"><Link to="/" className="footer-name">FDNY <span>MUTUAL TRACKER</span></Link><div><Link to="/guides">How-to guides</Link><button onClick={onFeedback}>Send feedback</button><a href="https://miketech18.github.io/fdny-mutual-tracker-privacy/legal.html#privacy" target="_blank" rel="noreferrer">Privacy</a><a href="https://miketech18.github.io/fdny-mutual-tracker-privacy/legal.html#terms" target="_blank" rel="noreferrer">Terms</a><a href="https://instagram.com/FDNYMutualTracker" target="_blank" rel="noreferrer" data-umami-event="click-instagram" aria-label="FDNY Mutual Tracker on Instagram"><Instagram size={16} /> Instagram</a></div></div><div className="footer-bottom"><p>© 2026 FDNY Mutual Tracker. Built by an active FDNY firefighter.<br />Not affiliated with the FDNY or the City of New York.</p><span><ShieldCheck size={16} /> Your calendar. Your data.</span></div><div className="footer-version"><span className="release-badge">v{APP_VERSION}</span></div></div></footer>
 }

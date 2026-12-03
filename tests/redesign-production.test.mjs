@@ -73,14 +73,14 @@ test('the built Pages artifact contains every direct route and no preview instru
 test('every built route declares its own canonical URL, title and social tags', async () => {
   const expected = {
     'dist/index.html': 'https://fdnymxtrackerapp.harvestave.org/',
-    'dist/app-simulator/index.html': 'https://fdnymxtrackerapp.harvestave.org/app-simulator',
-    'dist/guides/index.html': 'https://fdnymxtrackerapp.harvestave.org/guides',
-    'dist/guides/share-calendar/index.html': 'https://fdnymxtrackerapp.harvestave.org/guides/share-calendar',
-    'dist/guides/send-mxp-mutuals/index.html': 'https://fdnymxtrackerapp.harvestave.org/guides/send-mxp-mutuals',
-    'dist/guides/overtime-equalization/index.html': 'https://fdnymxtrackerapp.harvestave.org/guides/overtime-equalization',
-    'dist/how-to-share-calendar.html': 'https://fdnymxtrackerapp.harvestave.org/guides/share-calendar',
-    'dist/Send-MxP-Mutuals.html': 'https://fdnymxtrackerapp.harvestave.org/guides/send-mxp-mutuals',
-    'dist/how-to-overtime-equalization.html': 'https://fdnymxtrackerapp.harvestave.org/guides/overtime-equalization',
+    'dist/app-simulator/index.html': 'https://fdnymxtrackerapp.harvestave.org/app-simulator/',
+    'dist/guides/index.html': 'https://fdnymxtrackerapp.harvestave.org/guides/',
+    'dist/guides/share-calendar/index.html': 'https://fdnymxtrackerapp.harvestave.org/guides/share-calendar/',
+    'dist/guides/send-mxp-mutuals/index.html': 'https://fdnymxtrackerapp.harvestave.org/guides/send-mxp-mutuals/',
+    'dist/guides/overtime-equalization/index.html': 'https://fdnymxtrackerapp.harvestave.org/guides/overtime-equalization/',
+    'dist/how-to-share-calendar.html': 'https://fdnymxtrackerapp.harvestave.org/guides/share-calendar/',
+    'dist/Send-MxP-Mutuals.html': 'https://fdnymxtrackerapp.harvestave.org/guides/send-mxp-mutuals/',
+    'dist/how-to-overtime-equalization.html': 'https://fdnymxtrackerapp.harvestave.org/guides/overtime-equalization/',
   }
   const titles = new Set()
 
@@ -93,6 +93,11 @@ test('every built route declares its own canonical URL, title and social tags', 
     assert.ok(title, `${path} must have a title`)
     titles.add(title)
   }
+
+  // GitHub Pages 301s directory URLs without a trailing slash, so the sitemap must list the final URLs.
+  const sitemap = await read('public/sitemap.xml')
+  for (const canonical of Object.values(expected)) assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `sitemap must list ${canonical}`)
+  for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) assert.ok(loc.endsWith('/'), `sitemap URL ${loc} must end with a slash`)
 
   assert.equal(titles.size, 6, 'the home page, simulator, guide index and three guides need distinct titles')
   assert.match(await read('dist/404.html'), /<meta name="robots" content="noindex" \/>/, 'the not-found page must stay out of the index')
