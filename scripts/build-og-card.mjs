@@ -5,10 +5,10 @@
  *
  * Run with: npm run og:image
  */
-import { createServer } from 'node:http'
-import { readFile, stat } from 'node:fs/promises'
-import { resolve, extname } from 'node:path'
+import { stat } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { chromium } from '@playwright/test'
+import { serveDist } from './serve-dist.mjs'
 
 const root = resolve('public')
 const destination = resolve(root, 'images/og-card.jpg')
@@ -43,28 +43,13 @@ const html = `<!doctype html>
   <img class="icon" src="/images/app-icon.webp" alt="" />
 </body></html>`
 
-const server = createServer(async (req, res) => {
-  const { pathname } = new URL(req.url, 'http://localhost')
-  if (pathname === '/__og-card') {
-    res.writeHead(200, { 'Content-Type': 'text/html' })
-    res.end(html)
-    return
-  }
-  try {
-    let path = resolve(root, '.' + pathname)
-    if (!path.startsWith(root)) { res.writeHead(403); res.end(); return }
-    const contents = await readFile(path)
-    const types = { '.webp': 'image/webp', '.woff2': 'font/woff2' }
-    res.writeHead(200, { 'Content-Type': types[extname(path)] || 'application/octet-stream' })
-    res.end(contents)
-  } catch { res.writeHead(404); res.end() }
-})
-await new Promise(done => server.listen(0, '127.0.0.1', done))
-const base = `http://127.0.0.1:${server.address().port}`
+const { server, base } = await serveDist('public')
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] })
 
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
+  // The card page exists only in memory; its images and fonts come from public/.
+  await page.route(base + '/__og-card', route => route.fulfill({ contentType: 'text/html', body: html }))
   await page.goto(base + '/__og-card')
   await page.evaluate(() => document.fonts.ready)
   await page.evaluate(() => Promise.all([...document.images].map(image => image.decode().catch(() => undefined))))

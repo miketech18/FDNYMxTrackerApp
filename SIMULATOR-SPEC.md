@@ -117,7 +117,7 @@ Settings: accordions 01–06 → sub-pages (Ops Tools, Links, Numbers, Colors, D
 
 ## 9. Repo conventions (verified — follow these exactly)
 
-- **Stack:** React 19 + TypeScript + Vite 7 + react-router-dom 7 (BrowserRouter, no basename — site serves at custom-domain root) + Tailwind CSS 4. Routing is flat in `src/App.tsx`; add `<Route path="/app-simulator" ...>` there.
+- **Stack:** React 19 + TypeScript + Vite 7 + react-router-dom 7 (BrowserRouter, no basename — site serves at custom-domain root). Plain CSS, no framework. Routing is flat in `src/App.tsx`; add `<Route path="/app-simulator" ...>` there.
 - **Direct-route loading on GitHub Pages:** `scripts/prepare-pages.mjs` copies the built app shell (`dist/index.html`) to a hardcoded `routeFiles` list. **Add `'app-simulator/index.html'` to that list** — without this, loading `/app-simulator` directly after deployment 404s.
 - **Site fonts:** "Bebas Neue" (condensed uppercase display) + "Inter" (body). Use Bebas Neue for app-style headings/stat numbers and Inter for body; use a generic monospace stack for the identity line and letter-spaced labels. Do NOT add new font packages.
 - **Site chrome:** the route renders inside existing `Header`/`Footer`/`DownloadBar` (see `src/components/Layout.tsx`). Keep that chrome. If the fixed DownloadBar overlaps the phone frame on mobile, hide it on the simulator route ONLY.
