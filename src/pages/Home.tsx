@@ -32,7 +32,7 @@ export function Home({ onFeedback }: { onFeedback: () => void }) {
     </div>
     </section>
     <LocatorRotator />
-    <section className="download-section"><div className="container"><p className="eyebrow">FDNY MUTUAL TRACKER</p><h2>READY FOR YOUR NEXT TOUR?</h2><p>Get the app built by someone who works the same job.</p><StoreButtons /><span className="download-footnote"><ShieldCheck size={14} /> Available for iPhone and Android. Your calendar stays yours.</span></div></section>
+    <section className="download-section"><div className="container"><p className="eyebrow">FDNY MUTUAL TRACKER</p><h2>24 HOURS FREE. TRY IT AGAIN.</h2><p>Every feature unlocked for 24 hours. No card, no subscription, no catch.</p><StoreButtons /><span className="download-footnote"><ShieldCheck size={14} /> Available for iPhone and Android. Your calendar stays yours.</span></div></section>
   </>
 }
 
