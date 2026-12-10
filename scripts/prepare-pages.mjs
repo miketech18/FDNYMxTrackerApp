@@ -42,7 +42,7 @@ const routes = [
     file: 'guides/overtime-equalization/index.html',
     path: '/guides/overtime-equalization/',
     title: 'Scan and verify your MSOT · FDNY Mutual Tracker',
-    description: 'Scan your Overtime Equalization Report, read the projected MSOT, and reconcile the report against your calendar.',
+    description: 'Scan your Overtime Equalization Report, confirm the scan saved, and reconcile the report against your calendar.',
   },
   // Legacy URLs that redirect in the app still point search engines at the guide they redirect to.
   {
@@ -61,7 +61,7 @@ const routes = [
     file: 'how-to-overtime-equalization.html',
     path: '/guides/overtime-equalization/',
     title: 'Scan and verify your MSOT · FDNY Mutual Tracker',
-    description: 'Scan your Overtime Equalization Report, read the projected MSOT, and reconcile the report against your calendar.',
+    description: 'Scan your Overtime Equalization Report, confirm the scan saved, and reconcile the report against your calendar.',
   },
   {
     file: 'shorts/index.html',
