@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeftRight, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, DoorOpen, MapPin, MessageSquare, ShieldCheck, ScanLine, Smartphone } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, ArrowUpRight, CalendarCheck, CalendarRange, CalendarDays, DoorOpen, MapPin, MessageSquare, ShieldCheck, ScanLine, Smartphone } from 'lucide-react'
 import { PhoneCarousel } from '../components/PhoneCarousel'
 import { StoreButtons } from '../components/Layout'
 import { guides } from '../lib/guides'
@@ -37,7 +37,7 @@ export function Home({ onFeedback }: { onFeedback: () => void }) {
 }
 
 function LocatorRotator() {
-  const { index, setIndex, setPaused } = useRotator(3)
+  const { index, setIndex, setPaused } = useRotator(4)
   return (
     <section
       className="locator-rotator"
@@ -83,14 +83,25 @@ function LocatorRotator() {
             <div className="locator-image"><img src="/images/long-press-mutuals.webp" alt="Long-press menu on a calendar day with Create Board Post for MX Off and Send Set to MX Partner" loading="lazy" /></div>
           </div>
         </div>
+        <div className={`locator-card ${index === 3 ? 'is-active' : 'is-hidden'}`} aria-hidden={index !== 3}>
+          <div className="locator-panel">
+            <div className="locator-copy">
+              <span className="small-icon"><CalendarRange size={22} /></span>
+              <p className="eyebrow">IT'S HERE NOW.</p>
+              <h2>ABCD CHART?</h2>
+              <p>Swap tours and track RSOT by hours.</p>
+            </div>
+            <div className="locator-image"><img src="/images/abcd-chart.webp" alt="Month calendar showing A, B, C and D tours with RSOT, MSOT and mutual entries" loading="lazy" /></div>
+          </div>
+        </div>
       </div>
       <div className="locator-rotator-dots" role="tablist" aria-label="Choose feature">
-        {[0, 1, 2].map(i => (
+        {[0, 1, 2, 3].map(i => (
           <button
             key={i}
             role="tab"
             aria-selected={index === i}
-            aria-label={['Show Take it on the hop', 'Show Vacation Lookup', 'Show Send mutuals with a long press'][i]}
+            aria-label={['Show Take it on the hop', 'Show Vacation Lookup', 'Show Send mutuals with a long press', 'Show ABCD Chart'][i]}
             className={index === i ? 'is-active' : ''}
             onClick={() => setIndex(i)}
           />
