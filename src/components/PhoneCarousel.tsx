@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 const screens = [
-  { id: 9, label: 'Overtime, down to the detail' },
   { id: 1, label: 'Your entire tour, at a glance' },
+  { id: 9, label: 'Overtime, down to the detail' },
   { id: 2, label: 'Keep your MX partner in sync' },
   { id: 3, label: 'Every overtime hour accounted for' },
   { id: 4, label: 'Everything you need for your day' },
