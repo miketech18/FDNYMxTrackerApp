@@ -138,9 +138,9 @@ export function OvertimeEqualizationGuide({ onFeedback }: { onFeedback: () => vo
   const [checklist, setChecklist] = useState<boolean[]>(() => {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(checklistStorageKey) ?? 'null')
-      if (Array.isArray(saved) && saved.length === 6 && saved.every(item => typeof item === 'boolean')) return saved
+      if (Array.isArray(saved) && saved.length === checklistItems.length && saved.every(item => typeof item === 'boolean')) return saved
     } catch { /* The checklist still works when storage is blocked or malformed. */ }
-    return [false, false, false, false, false, false]
+    return checklistItems.map(() => false)
   })
 
   useEffect(() => {
@@ -185,7 +185,7 @@ export function OvertimeEqualizationGuide({ onFeedback }: { onFeedback: () => vo
           detail: `Your calendar has ${Math.abs(difference)} fewer ${Math.abs(difference) === 1 ? 'hour' : 'hours'} than the report. Check the report period and add or correct the missing entry.`,
         }
   const completedCount = checklist.filter(Boolean).length
-  const checklistProgress = completedCount === 0 ? '0 of 6 done' : `${completedCount} of 6 done`
+  const checklistProgress = `${completedCount} of ${checklistItems.length} done`
   const calendarHoursText = `${calendarHours} calendar hours; ${comparison.label.toLowerCase()}`
 
   function toggleChecklistItem(index: number) {

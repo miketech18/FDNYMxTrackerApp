@@ -1,13 +1,13 @@
-// Serves the built dist/ on a free local port for Playwright, shared by the CI
-// guard (scripts/test.mjs) and the standalone tap-target audit.
+// Serves a folder (default: the built dist/) on a free local port for Playwright:
+// the CI guard (scripts/test.mjs), the tap-target audit and the og-card build.
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { resolve, extname } from 'node:path'
 
-const root = resolve('dist')
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' }
 
-export async function serveDist() {
+export async function serveDist(dir = 'dist') {
+  const root = resolve(dir)
   const server = createServer(async (req, res) => {
     try {
       const { pathname } = new URL(req.url, 'http://localhost')

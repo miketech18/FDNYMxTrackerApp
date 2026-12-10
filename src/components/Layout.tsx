@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, ChevronDown, Instagram, MessageSquare, Play, ShieldCheck } from 'lucide-react'
 import { guides } from '../lib/guides'
+import { version } from '../../package.json'
 
-export const APP_VERSION = '4.19.0'
+export const APP_VERSION = version
 
 const IOS_URL = 'https://apps.apple.com/us/app/fdny-mutual-tracker/id6778679353'
 const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.mauch.fdnyscheduler'

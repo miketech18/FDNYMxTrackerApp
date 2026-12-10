@@ -10,12 +10,15 @@ const ROTATOR_INTERVAL_MS = 3500
 function useRotator(length: number, interval = ROTATOR_INTERVAL_MS) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  // WCAG 2.2.2: no auto-advance under reduced motion, and picking a card stops it for good.
+  const [stopped, setStopped] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
-    if (paused) return
+    if (paused || stopped) return
     const timer = window.setInterval(() => setIndex(v => (v + 1) % length), interval)
     return () => window.clearInterval(timer)
-  }, [length, interval, paused])
-  return { index, setIndex, setPaused }
+  }, [length, interval, paused, stopped])
+  const choose = (i: number) => { setStopped(true); setIndex(i) }
+  return { index, setIndex: choose, setPaused }
 }
 
 export function Home({ onFeedback }: { onFeedback: () => void }) {
@@ -36,8 +39,15 @@ export function Home({ onFeedback }: { onFeedback: () => void }) {
   </>
 }
 
+const FEATURE_CARDS = [
+  { icon: MapPin, eyebrow: "WHO'S TAKING THE DETAIL?", title: 'TAKE IT ON THE HOP.', text: 'Search and navigate to any firehouse in NYC, right from your tracker.', image: '/images/original-4.webp', alt: 'FDNY Unit Locator map showing firehouses in Manhattan', dot: 'Show Take it on the hop' },
+  { icon: CalendarDays, panel: 'vacation', eyebrow: "WHEN'S YOUR NEXT VACATION?", title: 'VACATION LOOKUP.', text: 'Just enter your vacation letter and group number to find your vacation sets until 2033.', image: '/images/screen-13.webp', alt: 'Vacation Lookup showing vacation sets by seniority', dot: 'Show Vacation Lookup' },
+  { icon: ArrowLeftRight, panel: 'mutual', eyebrow: 'NEED A MUTUAL?', title: 'SEND MUTUALS WITH A LONG PRESS.', text: 'Send your MX partner the next sets for approval, or post a tour off on the Mutual Board.', image: '/images/long-press-mutuals.webp', alt: 'Long-press menu on a calendar day with Create Board Post for MX Off and Send Set to MX Partner', dot: 'Show Send mutuals with a long press' },
+  { icon: CalendarRange, eyebrow: "IT'S HERE NOW.", title: 'ABCD CHART?', text: 'Swap tours and track RSOT by hours.', image: '/images/abcd-chart.webp', alt: 'Month calendar showing A, B, C and D tours with RSOT, MSOT and mutual entries', dot: 'Show ABCD Chart' },
+]
+
 function LocatorRotator() {
-  const { index, setIndex, setPaused } = useRotator(4)
+  const { index, setIndex, setPaused } = useRotator(FEATURE_CARDS.length)
   return (
     <section
       className="locator-rotator"
@@ -49,59 +59,27 @@ function LocatorRotator() {
       onBlurCapture={() => setPaused(false)}
     >
       <div className="container locator-rotator-viewport">
-        <div className={`locator-card ${index === 0 ? 'is-active' : 'is-hidden'}`} aria-hidden={index !== 0}>
-          <div className="locator-panel">
-            <div className="locator-copy">
-              <span className="small-icon"><MapPin size={22} /></span>
-              <p className="eyebrow">WHO'S TAKING THE DETAIL?</p>
-              <h2>TAKE IT ON THE HOP.</h2>
-              <p>Search and navigate to any firehouse in NYC, right from your tracker.</p>
+        {FEATURE_CARDS.map((card, i) => (
+          <div key={card.title} className={`locator-card ${index === i ? 'is-active' : 'is-hidden'}`} aria-hidden={index !== i}>
+            <div className={card.panel ? `locator-panel locator-panel--${card.panel}` : 'locator-panel'}>
+              <div className="locator-copy">
+                <span className="small-icon"><card.icon size={22} /></span>
+                <p className="eyebrow">{card.eyebrow}</p>
+                <h2>{card.title}</h2>
+                <p>{card.text}</p>
+              </div>
+              <div className="locator-image"><img src={card.image} alt={card.alt} loading="lazy" /></div>
             </div>
-            <div className="locator-image"><img src="/images/original-4.webp" alt="FDNY Unit Locator map showing firehouses in Manhattan" loading="lazy" /></div>
           </div>
-        </div>
-        <div className={`locator-card ${index === 1 ? 'is-active' : 'is-hidden'}`} aria-hidden={index !== 1}>
-          <div className="locator-panel locator-panel--vacation">
-            <div className="locator-copy">
-              <span className="small-icon"><CalendarDays size={22} /></span>
-              <p className="eyebrow">WHEN'S YOUR NEXT VACATION?</p>
-              <h2>VACATION LOOKUP.</h2>
-              <p>Just enter your vacation letter and group number to find your vacation sets until 2033.</p>
-
-            </div>
-            <div className="locator-image"><img src="/images/screen-13.webp" alt="Vacation Lookup showing vacation sets by seniority" loading="lazy" /></div>
-          </div>
-        </div>
-        <div className={`locator-card ${index === 2 ? 'is-active' : 'is-hidden'}`} aria-hidden={index !== 2}>
-          <div className="locator-panel locator-panel--mutual">
-            <div className="locator-copy">
-              <span className="small-icon"><ArrowLeftRight size={22} /></span>
-              <p className="eyebrow">NEED A MUTUAL?</p>
-              <h2>SEND MUTUALS WITH A LONG PRESS.</h2>
-              <p>Send your MX partner the next sets for approval, or post a tour off on the Mutual Board.</p>
-            </div>
-            <div className="locator-image"><img src="/images/long-press-mutuals.webp" alt="Long-press menu on a calendar day with Create Board Post for MX Off and Send Set to MX Partner" loading="lazy" /></div>
-          </div>
-        </div>
-        <div className={`locator-card ${index === 3 ? 'is-active' : 'is-hidden'}`} aria-hidden={index !== 3}>
-          <div className="locator-panel">
-            <div className="locator-copy">
-              <span className="small-icon"><CalendarRange size={22} /></span>
-              <p className="eyebrow">IT'S HERE NOW.</p>
-              <h2>ABCD CHART?</h2>
-              <p>Swap tours and track RSOT by hours.</p>
-            </div>
-            <div className="locator-image"><img src="/images/abcd-chart.webp" alt="Month calendar showing A, B, C and D tours with RSOT, MSOT and mutual entries" loading="lazy" /></div>
-          </div>
-        </div>
+        ))}
       </div>
       <div className="locator-rotator-dots" role="tablist" aria-label="Choose feature">
-        {[0, 1, 2, 3].map(i => (
+        {FEATURE_CARDS.map((card, i) => (
           <button
-            key={i}
+            key={card.title}
             role="tab"
             aria-selected={index === i}
-            aria-label={['Show Take it on the hop', 'Show Vacation Lookup', 'Show Send mutuals with a long press', 'Show ABCD Chart'][i]}
+            aria-label={card.dot}
             className={index === i ? 'is-active' : ''}
             onClick={() => setIndex(i)}
           />

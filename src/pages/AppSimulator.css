@@ -362,7 +362,6 @@
 .sim-reference-month-label span { font: 700 3cqw/1.4 Arial, sans-serif; }
 .sim-reference-large-text .sim-reference-entry { font-size: 3cqw; }
 .sim-reference-large-text .sim-reference-holiday { font-size: 2.2cqw; }
-.sim-day-dialog-content { display: grid; gap: 16px; }
 .sim-day-sheet { display: grid; gap: 14px; }
 .sim-sheet-label { font: 10px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 1.2px; color: #8e8e99; }
 .sim-roster { display: grid; grid-template-columns: 26px 1fr; row-gap: 8px; align-items: center; border: 1px solid var(--sim-border); border-radius: 10px; background: #141418; padding: 12px; font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; color: #c6c6ce; }

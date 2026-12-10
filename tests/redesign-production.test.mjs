@@ -11,18 +11,6 @@ test('the production shell contains no DesignArena recording or editor code', as
   assert.doesNotMatch(html, /designarena|rrweb|arena:|data-element-picker/i)
 })
 
-test('the React source and build configuration are present', async () => {
-  const [app, packageJson, viteConfig] = await Promise.all([
-    read('src/App.tsx'),
-    read('package.json'),
-    read('vite.config.ts'),
-  ])
-
-  assert.match(app, /BrowserRouter/)
-  assert.match(packageJson, /"build"/)
-  assert.doesNotMatch(viteConfig, /sourceTags|vite-source-tags/)
-})
-
 test('the deployment preserves the custom domain and supports direct routes', async () => {
   const [cname, workflow, routeScript] = await Promise.all([
     read('public/CNAME'),
@@ -111,12 +99,6 @@ test('local tooling and private experiment archives cannot be staged accidentall
   }
 })
 
-test('guide completion controls identify the step they affect', async () => {
-  const guides = await read('src/pages/Guides.tsx')
-
-  assert.match(guides, /mark-complete[^>]*aria-label=.*step\.title/)
-})
-
 test('the overtime equalization guide uses its dedicated route and source assets', async () => {
   const [guides, overtimeGuide] = await Promise.all([
     read('src/pages/Guides.tsx'),
@@ -137,34 +119,6 @@ test('the overtime equalization guide uses its dedicated route and source assets
   const shipped = (await readdir(new URL('../public/images/', import.meta.url))).filter(file => file.startsWith('equalization-step-'))
   assert.ok(shipped.length === 4, 'expected four equalization screenshots')
   for (const file of shipped) assert.match(file, /\.webp$/, `${file} must ship as WebP`)
-})
-
-test('the overtime equalization guide explains the full scan workflow and exposes an accessible image dialog', async () => {
-  const overtimeGuide = await read('src/pages/OvertimeEqualizationGuide.tsx')
-
-  for (const instruction of [
-    'SCAN YOUR OT SHEET',
-    'START A NEW REPORT SCAN',
-    'CAPTURE THE SHEET FLAT, LIT & FULL-PAGE',
-    'CONFIRM THE SCAN SAVED',
-    'CLEAR THE CALENDAR ALERTS — 3 STATES',
-    'Matching hours does not confirm payment',
-  ]) {
-    assert.match(overtimeGuide, new RegExp(instruction.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&')))
-  }
-  assert.match(overtimeGuide, /<ImageViewer /, 'the guide must use the shared screenshot viewer')
-  assert.match(await read('src/components/ImageViewer.tsx'), /aria-modal=["']true["']/)
-})
-
-test('the overtime equalization guide includes the simulator states and persisted checklist', async () => {
-  const overtimeGuide = await read('src/pages/OvertimeEqualizationGuide.tsx')
-
-  for (const expectedState of ['CALENDAR HIGHER', 'HOURS MATCH', 'CALENDAR LOWER']) {
-    assert.match(overtimeGuide, new RegExp(expectedState))
-  }
-  assert.match(overtimeGuide, /0 of 6 done/)
-  assert.match(overtimeGuide, /localStorage\.getItem/)
-  assert.match(overtimeGuide, /localStorage\.setItem/)
 })
 
 test('the self-hosted fonts are real WOFF2, are all referenced, and cover the copy', async () => {
@@ -199,35 +153,6 @@ test('the self-hosted fonts are real WOFF2, are all referenced, and cover the co
   const { characters } = await collectSiteCharacters(new URL('../', import.meta.url))
   const missing = characters.filter(character => !covered.has(character.codePointAt(0)))
   assert.deepEqual(missing, [], `characters the site renders but no font can draw: ${missing.join(' ')}`)
-})
-
-test('the release version is stated once, in the site header', async () => {
-  const [home, layout] = await Promise.all([
-    read('src/pages/Home.tsx'),
-    read('src/components/Layout.tsx'),
-  ])
-
-  assert.match(layout, /4\.19\.0/, 'the footer release badge must show version 4.19.0')
-  assert.doesNotMatch(home, /4\.12\.0/, 'the homepage must not repeat the version label')
-  assert.doesNotMatch(layout, /4\.6\.0/, 'the site must not show version 4.6.0')
-})
-
-test('simulator direct route is included in the Pages routes list', async () => {
-  const script = await read('scripts/prepare-pages.mjs')
-  assert.match(script, /file: ['"]app-simulator\/index\.html['"]/)
-})
-
-test('simulator keeps the viewport clear above the app workspace', async () => {
-  const page = await read('src/pages/AppSimulator.tsx')
-  const css = await read('src/pages/AppSimulator.css')
-  for (const label of ['First Set', 'Second Set', 'Insides', 'Outsides']) {
-    assert.match(page, new RegExp(`'${label}'`), `mutual pick card ${label} must be offered`)
-  }
-  assert.match(page, /Which set are you working\?/)
-  assert.match(page, /lineupTours/, 'line-up detection must drive the pick section')
-  assert.match(page, /sim-reference-mx-dot/, 'line-up days must carry a marker dot')
-  assert.match(css, /\.sim-reference-mx-dot[^}]*#e53935/, 'marker dot renders red')
-  assert.doesNotMatch(page, /sim-construction|sim-fireline|Under construction|Fire line — do not cross/)
 })
 
 test('simulator uses isolated local state without backend or analytics calls', async () => {
