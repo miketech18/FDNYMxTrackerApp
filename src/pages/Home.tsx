@@ -10,12 +10,15 @@ const ROTATOR_INTERVAL_MS = 3500
 function useRotator(length: number, interval = ROTATOR_INTERVAL_MS) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  // WCAG 2.2.2: no auto-advance under reduced motion, and picking a card stops it for good.
+  const [stopped, setStopped] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
-    if (paused) return
+    if (paused || stopped) return
     const timer = window.setInterval(() => setIndex(v => (v + 1) % length), interval)
     return () => window.clearInterval(timer)
-  }, [length, interval, paused])
-  return { index, setIndex, setPaused }
+  }, [length, interval, paused, stopped])
+  const choose = (i: number) => { setStopped(true); setIndex(i) }
+  return { index, setIndex: choose, setPaused }
 }
 
 export function Home({ onFeedback }: { onFeedback: () => void }) {
