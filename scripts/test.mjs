@@ -19,7 +19,7 @@ try {
   check('Hero screens load', await page.locator('.phone-frame img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0)))
   check('Features section removed; locator follows pocket field guide', await page.locator('.features-section').count() === 0 && await page.locator('.locator-rotator').isVisible())
   await page.getByRole('button', { name: 'Next app screenshot' }).click()
-  check('Carousel advances', await page.locator('.carousel-center p').textContent().then(text => text.includes('Your entire tour, at a glance')))
+  check('Carousel advances', await page.locator('.carousel-center p').textContent().then(text => text.includes('Overtime, down to the detail')))
   check('Carousel reports screen position to assistive tech', await page.locator('.carousel-center p').textContent().then(text => /Screen 2 of 13/.test(text)))
   check('Carousel dots are indicators, not targets', await page.locator('.carousel-dots button').count() === 0 && await page.locator('.carousel-dots span').count() === 13)
   await page.getByRole('button', { name: 'Previous app screenshot' }).click()
