@@ -87,8 +87,8 @@ function LocatorRotator() {
           <div className="locator-panel">
             <div className="locator-copy">
               <span className="small-icon"><CalendarRange size={22} /></span>
-              <p className="eyebrow">ABCD CHART?</p>
-              <h2>IT'S HERE NOW.</h2>
+              <p className="eyebrow">IT'S HERE NOW.</p>
+              <h2>ABCD CHART?</h2>
               <p>Swap tours and track RSOT by hours.</p>
             </div>
             <div className="locator-image"><img src="/images/abcd-chart.webp" alt="Month calendar showing A, B, C and D tours with RSOT, MSOT and mutual entries" loading="lazy" /></div>
