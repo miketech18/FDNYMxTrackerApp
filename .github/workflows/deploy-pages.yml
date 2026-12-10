@@ -3,13 +3,16 @@ name: Deploy website to GitHub Pages
 on:
   push:
     branches: [main]
+  # Pull requests run the full test suite but never deploy.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -35,15 +38,18 @@ jobs:
         run: npm test
 
       - name: Configure Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload site artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     permissions:
       actions: read
       pages: write
