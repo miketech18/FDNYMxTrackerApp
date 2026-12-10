@@ -146,7 +146,7 @@ test('the overtime equalization guide explains the full scan workflow and expose
     'SCAN YOUR OT SHEET',
     'START A NEW REPORT SCAN',
     'CAPTURE THE SHEET FLAT, LIT & FULL-PAGE',
-    'READ YOUR PROJECTED MSOT NUMBER',
+    'CONFIRM THE SCAN SAVED',
     'CLEAR THE CALENDAR ALERTS — 3 STATES',
     'Matching hours does not confirm payment',
   ]) {

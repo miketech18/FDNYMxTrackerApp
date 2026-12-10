@@ -42,7 +42,7 @@ export const guides = [
     slug: 'overtime-equalization', title: 'Scan and verify your MSOT', shortTitle: 'Scan & verify MSOT',
     description: 'Scan your OT sheet, read the projection, and reconcile MSOT alerts.',
     category: 'Overtime', time: '5 min read', icon: ScanLine, label: 'ONE REPORT. FOUR CHECKS.',
-    intro: 'Use the latest Overtime Equalization Report to check projected MSOT and compare report hours with your calendar.',
+    intro: 'Use the latest Overtime Equalization Report to confirm your scan and compare report hours with your calendar.',
     steps: [] as GuideStep[],
     faqs: [],
   },
