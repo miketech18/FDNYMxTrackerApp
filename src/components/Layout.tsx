@@ -12,7 +12,7 @@ const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.mauch.fdn
 export function AnnouncementBanner() {
   const url = /android/i.test(navigator.userAgent) ? ANDROID_URL : IOS_URL
   return <a className="announcement-banner" href={url} target="_blank" rel="noreferrer" data-umami-event="click-banner">
-    <div className="container"><p><strong>Latest Additions:</strong> · 24hr full access, no payment — Vacation Lookup until 2033 · ABCD chart ↗</p></div>
+    <div className="container"><p><strong>New in v5.0:</strong> Live FDNY Runs + Company Run Alerts — Vacation Lookup until 2033 ↗</p></div>
   </a>
 }
 
