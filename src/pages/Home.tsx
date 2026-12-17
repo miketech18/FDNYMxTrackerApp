@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeftRight, ArrowRight, ArrowUpRight, CalendarCheck, CalendarRange, CalendarDays, DoorOpen, MapPin, MessageSquare, ShieldCheck, ScanLine, Smartphone } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, ArrowUpRight, BellRing, CalendarCheck, CalendarRange, CalendarDays, DoorOpen, MapPin, MessageSquare, ShieldCheck, ScanLine, Smartphone } from 'lucide-react'
 import { PhoneCarousel } from '../components/PhoneCarousel'
 import { StoreButtons } from '../components/Layout'
 import { guides } from '../lib/guides'
@@ -40,6 +40,7 @@ export function Home({ onFeedback }: { onFeedback: () => void }) {
 }
 
 const FEATURE_CARDS = [
+  { icon: BellRing, eyebrow: 'NEW IN V5.0', title: 'LIVE RUNS + COMPANY ALERTS.', text: 'Follow five companies and get a push when they go 10-75. Buff every run in the city, live, by borough.', image: '/images/company-run-alerts.webp', alt: 'Company Run Alerts screen following five units', dot: 'Show Live Runs and Company Alerts', link: '/live-runs' },
   { icon: MapPin, eyebrow: "WHO'S TAKING THE DETAIL?", title: 'TAKE IT ON THE HOP.', text: 'Search and navigate to any firehouse in NYC, right from your tracker.', image: '/images/original-4.webp', alt: 'FDNY Unit Locator map showing firehouses in Manhattan', dot: 'Show Take it on the hop' },
   { icon: CalendarDays, panel: 'vacation', eyebrow: "WHEN'S YOUR NEXT VACATION?", title: 'VACATION LOOKUP.', text: 'Just enter your vacation letter and group number to find your vacation sets until 2033.', image: '/images/screen-13.webp', alt: 'Vacation Lookup showing vacation sets by seniority', dot: 'Show Vacation Lookup' },
   { icon: ArrowLeftRight, panel: 'mutual', eyebrow: 'NEED A MUTUAL?', title: 'SEND MUTUALS WITH A LONG PRESS.', text: 'Send your MX partner the next sets for approval, or post a tour off on the Mutual Board.', image: '/images/long-press-mutuals.webp', alt: 'Long-press menu on a calendar day with Create Board Post for MX Off and Send Set to MX Partner', dot: 'Show Send mutuals with a long press' },
@@ -67,6 +68,7 @@ function LocatorRotator() {
                 <p className="eyebrow">{card.eyebrow}</p>
                 <h2>{card.title}</h2>
                 <p>{card.text}</p>
+                {card.link && <Link className="text-link" to={card.link} tabIndex={index === i ? undefined : -1}>See Live Runs <ArrowRight size={16} /></Link>}
               </div>
               <div className="locator-image"><img src={card.image} alt={card.alt} loading="lazy" /></div>
             </div>

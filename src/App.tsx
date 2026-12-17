@@ -6,6 +6,7 @@ const AppSimulator = lazy(() => import('./pages/AppSimulator').then(module => ({
 import { Home } from './pages/Home'
 import { Guides, GuidePage, NotFound } from './pages/Guides'
 import { VideoShorts } from './pages/VideoShorts'
+import { LiveRuns } from './pages/LiveRuns'
 import { guides } from './lib/guides'
 
 function AppContent() {
@@ -18,7 +19,7 @@ function AppContent() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
     const guide = guides.find(item => path === `/guides/${item.slug}`)
-    document.title = path === '/app-simulator' ? 'App Simulator · FDNY Mutual Tracker' : path === '/shorts' ? 'Video Shorts · FDNY Mutual Tracker' : guide ? `${guide.title} · FDNY Mutual Tracker` : path.startsWith('/guides') ? 'How-to Guides · FDNY Mutual Tracker' : 'FDNY Mutual Tracker · Built for our job'
+    document.title = path === '/app-simulator' ? 'App Simulator · FDNY Mutual Tracker' : path === '/shorts' ? 'Video Shorts · FDNY Mutual Tracker' : path === '/live-runs' ? 'Live FDNY Runs & Company Run Alerts · FDNY Mutual Tracker' : guide ? `${guide.title} · FDNY Mutual Tracker` : path.startsWith('/guides') ? 'How-to Guides · FDNY Mutual Tracker' : 'FDNY Mutual Tracker · Built for our job'
   }, [path])
 
   const isSimulator = /^\/app-simulator(?:\/|$)/i.test(location.pathname)
@@ -33,6 +34,7 @@ function AppContent() {
           <Route path="/app-simulator" element={<Suspense fallback={<p role="status" className="container">Loading app simulator…</p>}><AppSimulator /></Suspense>} />
           <Route path="/guides" element={<Guides onFeedback={() => setFeedback(true)} />} />
           <Route path="/shorts" element={<VideoShorts />} />
+          <Route path="/live-runs" element={<LiveRuns />} />
           <Route path="/guides/:slug" element={<GuidePage key={location.pathname} onFeedback={() => setFeedback(true)} />} />
           <Route path="/how-to-share-calendar.html" element={<Navigate to="/guides/share-calendar" replace />} />
           <Route path="/Send-MxP-Mutuals.html" element={<Navigate to="/guides/send-mxp-mutuals" replace />} />

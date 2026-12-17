@@ -430,7 +430,7 @@ try {
   for (const [route, width, height] of [
     ['/', 390, 844], ['/', 1440, 1100],
     ['/guides', 390, 844], ['/guides/share-calendar', 390, 844],
-    ['/guides/overtime-equalization', 390, 844],
+    ['/guides/overtime-equalization', 390, 844], ['/live-runs', 390, 844], ['/live-runs', 1440, 1100],
     ['/app-simulator', 390, 844], ['/app-simulator', 1440, 1100]
   ]) {
     await targetPage.setViewportSize({ width, height })
