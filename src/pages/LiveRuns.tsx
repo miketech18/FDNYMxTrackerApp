@@ -26,9 +26,9 @@ export function LiveRuns() {
     <section className="lr-feature" id="company-run-alerts"><div className="container lr-feature-grid">
       <div className="lr-copy">
         <span className="small-icon"><BellRing size={22} /></span>
-        <p className="eyebrow">COMPANY RUN ALERTS <span className="lr-badge">ADD-ON</span></p>
+        <p className="eyebrow">COMPANY RUN ALERTS <span className="lr-badge">ADD-ON · $4.99/YEAR</span></p>
         <h2>PICK 5. YOUR PHONE CALLS IT.</h2>
-        <p>Follow up to five units: engines, ladders, squads, rescues or battalions. When one of them is on a run that goes 10-75 or greater, you get a push. You get another when it's under control.</p>
+        <p>For $4.99 a year, follow up to five units: engines, ladders, squads, rescues or battalions. When one of them is on a run that goes 10-75 or greater, you get a push. You get another when it's under control.</p>
         <ul className="lr-points">
           <li><Check size={16} /> Find units by borough, division and battalion</li>
           <li><Check size={16} /> 10-75 or greater, and under control, straight to your lock screen</li>
@@ -56,7 +56,7 @@ export function LiveRuns() {
       </div>
     </div></section>
 
-    <section className="download-section"><div className="container"><p className="eyebrow">LIVE RUNS COME WITH THE APP</p><h2>GET V5.0 NOW.</h2><p>Live FDNY Runs is included. Company Run Alerts is an add-on you turn on in Settings.</p><StoreButtons /><span className="download-footnote"><ShieldCheck size={14} /> Available for iPhone and Android.</span></div></section>
+    <section className="download-section"><div className="container"><p className="eyebrow">LIVE RUNS COME WITH THE APP</p><h2>GET V5.0 NOW.</h2><p>Live FDNY Runs is included. Company Run Alerts is a $4.99-a-year add-on you turn on in Settings.</p><StoreButtons /><span className="download-footnote"><ShieldCheck size={14} /> Available for iPhone and Android.</span></div></section>
   </>
 }
 
