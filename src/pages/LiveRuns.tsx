@@ -45,7 +45,7 @@ export function LiveRuns() {
       <div className="lr-copy">
         <span className="small-icon"><RadioTower size={22} /></span>
         <p className="eyebrow">LIVE FDNY RUNS <span className="lr-badge lr-badge--included">INCLUDED</span></p>
-        <h2>EVERY RUN, AT A GLANCE.</h2>
+        <h2>ALL 10-75 BOXES IN NYC AT A GLANCE.</h2>
         <p>See what's going on across the five boroughs as calls come in. Filter by borough, or by Fire, EMS, Police and Other. Try the chips on the phone.</p>
         <ul className="lr-points">
           <li><Check size={16} /> Updates live as calls come in</li>
