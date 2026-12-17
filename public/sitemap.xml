@@ -19,6 +19,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fdnymxtrackerapp.harvestave.org/live-runs/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://fdnymxtrackerapp.harvestave.org/guides/</loc>
     <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>

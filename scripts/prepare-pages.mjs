@@ -70,6 +70,12 @@ const routes = [
     description: 'Short videos from FDNY Mutual Tracker: watch quick clips about the app.',
   },
   {
+    file: 'live-runs/index.html',
+    path: '/live-runs/',
+    title: 'Live FDNY Runs & Company Run Alerts · FDNY Mutual Tracker',
+    description: 'Follow five FDNY companies and get a push when their run goes 10-75 or greater. Watch every run in the city live, filtered by borough.',
+  },
+  {
     file: '404.html',
     path: '/',
     title: 'Page not found · FDNY Mutual Tracker',

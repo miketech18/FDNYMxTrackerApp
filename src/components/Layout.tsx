@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, ChevronDown, Instagram, MessageSquare, Play, ShieldCheck } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronDown, Instagram, MessageSquare, Play, RadioTower, ShieldCheck } from 'lucide-react'
 import { guides } from '../lib/guides'
 import { version } from '../../package.json'
 
@@ -10,10 +10,9 @@ const IOS_URL = 'https://apps.apple.com/us/app/fdny-mutual-tracker/id6778679353'
 const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.mauch.fdnyscheduler'
 
 export function AnnouncementBanner() {
-  const url = /android/i.test(navigator.userAgent) ? ANDROID_URL : IOS_URL
-  return <a className="announcement-banner" href={url} target="_blank" rel="noreferrer" data-umami-event="click-banner">
-    <div className="container"><p><strong>New in v5.0:</strong> Live FDNY Runs + Company Run Alerts — Vacation Lookup until 2033 ↗</p></div>
-  </a>
+  return <Link className="announcement-banner" to="/live-runs" data-umami-event="click-banner">
+    <div className="container"><p><strong>New in v5.0:</strong> Live FDNY Runs + Company Run Alerts — Vacation Lookup until 2033 →</p></div>
+  </Link>
 }
 
 export function Header({ onFeedback }: { onFeedback: () => void }) {
@@ -32,6 +31,7 @@ export function Header({ onFeedback }: { onFeedback: () => void }) {
   return <><AnnouncementBanner /><header className="site-header"><div className="container header-inner">
     <Link to="/" className="brand" aria-label="FDNY Mutual Tracker home"><img src="/images/app-icon.webp" alt="FDNY Mutual Tracker emblem" /><span className="brand-wordmark">FDNY <span>MUTUAL TRACKER</span><small>BUILT FOR THE FIREHOUSE.</small></span></Link>
     <nav className="header-actions" aria-label="Main navigation">
+      <Link to="/live-runs" className="guide-nav-button shorts-nav live-runs-nav"><RadioTower size={17} /><span>Live Runs</span></Link>
       <Link to="/shorts" className="guide-nav-button shorts-nav"><Play size={17} /><span>Video Shorts</span></Link>
       <div className="guide-nav" ref={ref}>
         <button ref={trigger} className={`guide-nav-button ${open ? 'is-open' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="guide-dropdown"><BookOpen size={17} /><span>How-to guides</span><ChevronDown size={15} className={open ? 'rotated' : ''} /></button>
