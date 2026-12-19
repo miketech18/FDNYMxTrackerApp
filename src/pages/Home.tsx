@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeftRight, ArrowRight, ArrowUpRight, BellRing, CalendarCheck, CalendarRange, CalendarDays, DoorOpen, MapPin, MessageSquare, ShieldCheck, ScanLine, Smartphone } from 'lucide-react'
 import { PhoneCarousel } from '../components/PhoneCarousel'
@@ -21,27 +21,32 @@ function useRotator(length: number, interval = ROTATOR_INTERVAL_MS) {
   return { index, setIndex: choose, setPaused }
 }
 
-// Flips the "Drill in the kitchen" cards up the first time the grid scrolls into view.
+// Flips each "Drill in the kitchen" card up the first time it scrolls into view.
 // The hidden state only applies once armed here, so without JS or under reduced motion the cards just show.
 function useRevealOnScroll<T extends HTMLElement>() {
   const ref = useRef<T>(null)
-  const [state, setState] = useState<'idle' | 'armed' | 'revealed'>(() =>
-    typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'idle' : 'armed')
+  const [armed] = useState(() => typeof IntersectionObserver !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [revealed, setRevealed] = useState<ReadonlySet<number>>(() => new Set())
   useEffect(() => {
-    const el = ref.current
-    if (!el || state !== 'armed') return
+    const grid = ref.current
+    if (!grid || !armed) return
+    // Fire once a card's top is ~a fifth up the screen, so the flip clears the fixed download bar.
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { setState('revealed'); observer.disconnect() }
-    }, { threshold: 0.15 })
-    observer.observe(el)
+      const shown = entries.filter(entry => entry.isIntersecting).map(entry => Number((entry.target as HTMLElement).dataset.revealIndex))
+      if (!shown.length) return
+      shown.forEach(i => observer.unobserve(grid.children[i]))
+      setRevealed(prev => new Set([...prev, ...shown]))
+    }, { rootMargin: '0px 0px -22% 0px' })
+    Array.from(grid.children).forEach(card => observer.observe(card))
     return () => observer.disconnect()
-  }, [state])
-  const className = state === 'idle' ? '' : state === 'armed' ? ' is-armed' : ' is-armed is-revealed'
-  return [ref, className] as const
+  }, [armed])
+  const gridClass = armed ? ' is-armed' : ''
+  const cardProps = (i: number) => ({ 'data-reveal-index': i, ...(revealed.has(i) ? { 'data-revealed': '' } : {}) })
+  return [ref, gridClass, cardProps] as const
 }
 
 export function Home({ onFeedback }: { onFeedback: () => void }) {
-  const [revealRef, revealClass] = useRevealOnScroll<HTMLDivElement>()
+  const [revealRef, revealClass, revealCard] = useRevealOnScroll<HTMLDivElement>()
   return <>
     <section className="hero-section"><div className="container hero-grid">
       <div className="hero-copy"><p className="eyebrow hero-eyebrow"><span className="status-dot" /> <span className="hero-tencode">10-84</span> <span className="eyebrow-divider" /> READY FOR YOUR NEXT TOUR</p><h1>BUILT BY AN FDNY<br />FIREFIGHTER.<br /><span className="brass-text">MADE FOR OUR JOB.</span><br /><span className="red-text">EVERYTHING WE NEED.</span></h1><div className="home-simulator-cta"><Link className="button-outline button-outline--brass" to="/app-simulator">Try the app simulator <ArrowRight size={16} /></Link></div></div>
@@ -49,8 +54,8 @@ export function Home({ onFeedback }: { onFeedback: () => void }) {
     </div><div className="container hero-trust hero-features"><span><ScanLine size={14} /> Find missing marks - Scan the OT Sheet with your phone</span><span className="trust-separator" aria-hidden="true" /><span><Smartphone size={14} /> Home-screen widget with your next tour</span><span className="trust-separator" aria-hidden="true" /><span><DoorOpen size={14} /> Door codes, phone numbers &amp; FDNY links</span><span className="trust-separator" aria-hidden="true" /><span><CalendarCheck size={14} /> Share Live App Calendar with family via iCal Link</span><span className="trust-separator" aria-hidden="true" /><span><ArrowLeftRight size={14} /> Swap Mutuals in the app</span></div></section>
     <section className="quick-help-section" id="field-guide"><div className="container"><div className="section-heading"><div><h2>Drill in the kitchen.</h2></div><Link className="text-link" to="/guides">All how-to guides <ArrowUpRight size={17} /></Link></div>
       <div ref={revealRef} className={`quick-help-grid${revealClass}`}>
-      {guides.map((guide, i) => <Link key={guide.slug} style={{ '--i': i } as CSSProperties} to={`/guides/${guide.slug}`} className="guide-card" data-umami-event="guide-click" data-umami-event-guide={guide.slug} data-umami-event-location="home"><div className="guide-card-top"><span className="card-icon"><guide.icon size={23} /></span><span className="guide-label">HOW-TO GUIDE</span><ArrowUpRight size={18} /></div><h3>{guide.shortTitle}</h3><p>{guide.description}</p><div className="guide-card-bottom"><span>Read the guide <ArrowRight size={16} /></span><small>{guide.time}</small></div></Link>)}
-      <button className="feedback-card" style={{ '--i': guides.length } as CSSProperties} onClick={onFeedback} data-umami-event="feedback-click" data-umami-event-location="home"><span className="feedback-card-top"><span className="card-icon"><MessageSquare size={23} /></span><span className="feedback-card-label">YOUR VOICE MATTERS</span><ArrowUpRight size={20} /></span><span className="feedback-card-title">HELP BUILD A BETTER APP.</span><span className="feedback-card-description">Found a bug? Have an idea?<br />Let’s make the next tour even better.</span><span className="feedback-card-cta">Send feedback <ArrowRight size={17} /></span></button>
+      {guides.map((guide, i) => <Link key={guide.slug} {...revealCard(i)} to={`/guides/${guide.slug}`} className="guide-card" data-umami-event="guide-click" data-umami-event-guide={guide.slug} data-umami-event-location="home"><div className="guide-card-top"><span className="card-icon"><guide.icon size={23} /></span><span className="guide-label">HOW-TO GUIDE</span><ArrowUpRight size={18} /></div><h3>{guide.shortTitle}</h3><p>{guide.description}</p><div className="guide-card-bottom"><span>Read the guide <ArrowRight size={16} /></span><small>{guide.time}</small></div></Link>)}
+      <button className="feedback-card" {...revealCard(guides.length)} onClick={onFeedback} data-umami-event="feedback-click" data-umami-event-location="home"><span className="feedback-card-top"><span className="card-icon"><MessageSquare size={23} /></span><span className="feedback-card-label">YOUR VOICE MATTERS</span><ArrowUpRight size={20} /></span><span className="feedback-card-title">HELP BUILD A BETTER APP.</span><span className="feedback-card-description">Found a bug? Have an idea?<br />Let’s make the next tour even better.</span><span className="feedback-card-cta">Send feedback <ArrowRight size={17} /></span></button>
       </div>
     </div>
     </section>
