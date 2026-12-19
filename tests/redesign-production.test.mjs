@@ -195,13 +195,12 @@ test('analytics excludes simulator direct loads and SPA events', async () => {
   }
 })
 
-test('the home field-guide cards flip up on scroll and stay still under reduced motion', async () => {
+test('the home field-guide cards roll like a Rolodex on scroll and stay still under reduced motion', async () => {
   const [home, css] = await Promise.all([read('src/pages/Home.tsx'), read('src/index.css')])
 
-  assert.match(home, /IntersectionObserver/)
-  assert.match(home, /quick-help-grid\$\{revealClass\}/)
-  assert.match(home, /rootMargin: '0px 0px -22% 0px'/)
-  assert.match(css, /\.quick-help-grid\.is-armed > \* \{[^}]*rotate: x 70deg/)
+  assert.match(home, /function useRolodex/)
+  assert.match(home, /quick-help-grid\$\{rolodexClass\}/)
+  assert.match(css, /\.quick-help-grid\.is-rolodex > \* \{[^}]*rotate: x calc\(/)
   const reducedMotion = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
-  assert.match(reducedMotion, /\.quick-help-grid\.is-armed > \* \{ opacity: 1; translate: none; rotate: none; transition: none; \}/)
+  assert.match(reducedMotion, /\.quick-help-grid\.is-rolodex > \* \{ opacity: 1; translate: none; rotate: none; scale: none; \}/)
 })
