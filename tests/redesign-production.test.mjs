@@ -194,3 +194,13 @@ test('analytics excludes simulator direct loads and SPA events', async () => {
     }
   }
 })
+
+test('the home field-guide cards flip up on scroll and stay still under reduced motion', async () => {
+  const [home, css] = await Promise.all([read('src/pages/Home.tsx'), read('src/index.css')])
+
+  assert.match(home, /IntersectionObserver/)
+  assert.match(home, /quick-help-grid\$\{revealClass\}/)
+  assert.match(css, /\.quick-help-grid\.is-armed > \* \{[^}]*rotate: x 70deg/)
+  const reducedMotion = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
+  assert.match(reducedMotion, /\.quick-help-grid\.is-armed > \* \{ opacity: 1; translate: none; rotate: none; transition: none; \}/)
+})
