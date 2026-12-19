@@ -141,8 +141,9 @@ h1, h2, h3, p { margin: 0; }
 .quick-help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
 .quick-help-grid.is-rolodex { perspective: 520px; }
 /* Rolodex: --enter / --exit (0 to 1) come from scroll position in Home.tsx. Uses rotate/translate/scale, not transform, so the hover lift still composes.
-   Cards swing in from past vertical, darkening while edge-on, then whip over the top and shrink away. */
-.quick-help-grid.is-rolodex > * { --enter: 1; --exit: 0; --swing-in: calc(1 - var(--enter)); transform-origin: 50% 100%; backface-visibility: hidden; rotate: x calc(var(--swing-in) * var(--swing-in) * 115deg - var(--exit) * var(--exit) * 125deg); translate: 0 calc(var(--swing-in) * 110px - var(--exit) * 150px) calc(var(--swing-in) * -120px - var(--exit) * 90px); scale: calc(1 - var(--exit) * .25); opacity: calc(var(--enter) * 1.6 - .3 - var(--exit) * var(--exit) * 1.3); filter: brightness(calc(1 - var(--swing-in) * .6 - var(--exit) * .55)); will-change: rotate, translate, opacity, filter; }
+   Cards swing in from past vertical, darkening while edge-on. On the way out the bottom edge swings up toward the viewer
+   until the card lies flat, while it slides up and back into the distance and the card below rises into its place. */
+.quick-help-grid.is-rolodex > * { --enter: 1; --exit: 0; --swing-in: calc(1 - var(--enter)); transform-origin: 50% 100%; backface-visibility: hidden; rotate: x calc(var(--swing-in) * var(--swing-in) * 115deg + var(--exit) * 88deg); translate: 0 calc(var(--swing-in) * 110px - var(--exit) * 90px) calc(var(--swing-in) * -120px - var(--exit) * 320px); opacity: calc(var(--enter) * 1.6 - .3 - max(0, var(--exit) - .6) * 2.5); filter: brightness(calc(1 - var(--swing-in) * .6 - var(--exit) * .45)); will-change: rotate, translate, opacity, filter; }
 .quick-help-grid.is-rolodex > [data-rolodex='out'] { transform-origin: 50% 0; }
 .feedback-card { display: flex; flex-direction: column; text-align: left; background: #c61127; border: 1px solid #f041515c; padding: 21px 24px 20px; border-radius: 9px; position: relative; overflow: hidden; min-height: 222px; transition: background .2s, transform .2s, box-shadow .2s; }
 .feedback-card:hover { background: #d51a30; transform: translateY(-3px); box-shadow: 0 10px 30px #ce112621; }

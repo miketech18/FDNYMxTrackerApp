@@ -38,6 +38,8 @@ function useRolodex<T extends HTMLElement>() {
       const bar = document.querySelector('.download-bar:not(.is-hidden)')?.getBoundingClientRect().top ?? window.innerHeight
       const bottomEdge = Math.min(bar, window.innerHeight)
       const gridTop = grid.getBoundingClientRect().top
+      // Keep the eye at the middle of the screen so cards folding up near the header show their face, not their back.
+      grid.style.perspectiveOrigin = `50% ${Math.round(window.innerHeight / 2 - gridTop)}px`
       // Read layout positions (offsetTop ignores the transforms we set), then write.
       const cards = Array.from(grid.children) as HTMLElement[]
       const layout = cards.map(card => ({ top: gridTop + card.offsetTop, height: card.offsetHeight, lag: card.offsetLeft > 0 ? 70 : 0 }))
