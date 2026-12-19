@@ -40,12 +40,12 @@ function useRolodex<T extends HTMLElement>() {
       const gridTop = grid.getBoundingClientRect().top
       // Read layout positions (offsetTop ignores the transforms we set), then write.
       const cards = Array.from(grid.children) as HTMLElement[]
-      const layout = cards.map(card => ({ top: gridTop + card.offsetTop, height: card.offsetHeight, lag: card.offsetLeft > 0 ? 40 : 0 }))
+      const layout = cards.map(card => ({ top: gridTop + card.offsetTop, height: card.offsetHeight, lag: card.offsetLeft > 0 ? 70 : 0 }))
       cards.forEach((card, i) => {
         const { top, height, lag } = layout[i]
         // The right-hand card in a row trails its partner slightly, like the next card on the wheel.
-        const enter = clamp((bottomEdge - (top + lag)) / (height * 0.85))
-        const exit = clamp((header + 24 - (top + lag)) / (height * 0.8))
+        const enter = clamp((bottomEdge - (top + lag)) / (height * 1.1))
+        const exit = clamp((header + 90 - (top + lag)) / (height * 0.9))
         card.style.setProperty('--enter', enter.toFixed(3))
         card.style.setProperty('--exit', exit.toFixed(3))
         card.dataset.rolodex = exit > 0 ? 'out' : 'in'

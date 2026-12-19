@@ -202,5 +202,5 @@ test('the home field-guide cards roll like a Rolodex on scroll and stay still un
   assert.match(home, /quick-help-grid\$\{rolodexClass\}/)
   assert.match(css, /\.quick-help-grid\.is-rolodex > \* \{[^}]*rotate: x calc\(/)
   const reducedMotion = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
-  assert.match(reducedMotion, /\.quick-help-grid\.is-rolodex > \* \{ opacity: 1; translate: none; rotate: none; scale: none; \}/)
+  assert.match(reducedMotion, /\.quick-help-grid\.is-rolodex > \* \{ opacity: 1; translate: none; rotate: none; scale: none; filter: none; \}/)
 })
