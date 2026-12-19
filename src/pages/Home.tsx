@@ -30,7 +30,7 @@ function useRevealOnScroll<T extends HTMLElement>() {
   useEffect(() => {
     const grid = ref.current
     if (!grid || !armed) return
-    // Fire once a card's top is ~a fifth up the screen, so the flip clears the fixed download bar.
+    // Fire once a card's top is about a fifth up the screen, so the flip clears the fixed download bar.
     const observer = new IntersectionObserver(entries => {
       const shown = entries.filter(entry => entry.isIntersecting).map(entry => Number((entry.target as HTMLElement).dataset.revealIndex))
       if (!shown.length) return
