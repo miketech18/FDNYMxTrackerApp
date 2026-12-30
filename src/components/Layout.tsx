@@ -11,7 +11,7 @@ const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.mauch.fdn
 
 export function AnnouncementBanner() {
   return <Link className="announcement-banner" to="/live-runs" data-umami-event="click-banner">
-    <div className="container"><p><strong>New in v5.0:</strong> Live FDNY Runs + Company Run Alerts — Vacation Lookup until 2033 →</p></div>
+    <div className="container"><p><strong>New in v5.3.0:</strong> Live FDNY Runs + Company Run Alerts — Vacation Lookup until 2033 →</p></div>
   </Link>
 }
 
