@@ -410,6 +410,8 @@ try {
     body { margin: 0; padding: 40px; background: #111; }
     button, textarea { display: block; box-sizing: border-box; border: 0; padding: 0; background: #444; }
     #exact { width: 24px; height: 24px; }
+    #settling { width: 24px; height: 24px; margin-top: 20px; animation: settle 60s; }
+    @keyframes settle { from { transform: scale(.9); } }
     #small { width: 12px; height: 12px; margin-top: 20px; }
     #short { width: 30px; height: 10px; margin-top: 20px; }
     #area { width: 12px; height: 12px; margin-top: 20px; resize: none; }
@@ -417,6 +419,7 @@ try {
     #padded::after { content: ''; position: absolute; inset: -12px; }
   </style>
   <button id="exact" aria-label="exact"></button>
+  <button id="settling" aria-label="settling"></button>
   <button id="small" aria-label="small"></button>
   <button id="short" aria-label="short"></button>
   <textarea id="area" aria-label="area"></textarea>
@@ -426,6 +429,7 @@ try {
   check('Target probe catches a 30x10 control', fixture.includes('short'))
   check('Target probe sweeps textareas too', fixture.includes('area'))
   check('Target probe clears a control exactly 24px across', !fixture.includes('exact'))
+  check('Target probe measures a 24px control at rest, not mid-animation', !fixture.includes('settling'))
   check('Target probe counts an ::after overlay as target area', !fixture.includes('padded'))
   for (const [route, width, height] of [
     ['/', 390, 844], ['/', 1440, 1100],

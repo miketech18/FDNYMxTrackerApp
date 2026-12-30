@@ -66,6 +66,12 @@ export async function measureTargets(page, { min = MIN_TARGET } = {}) {
     chrome.textContent = `${STICKY_CHROME}{position:static!important}`
     document.head.appendChild(chrome)
 
+    // Entry animations scale controls (the feature cards start at .985), so a probe
+    // landing mid-animation reads 24px as 23.6px. Endless ones cannot be finished.
+    for (const animation of document.getAnimations()) {
+      if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish()
+    }
+
     // A transform: scale() reports presentation size, not the size the control
     // was authored at. The phone mock is an illustration of the app rather than
     // the app UI, so its controls are out of scope while the mock is scaled.
