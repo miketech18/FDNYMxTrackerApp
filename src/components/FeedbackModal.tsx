@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ArrowRight, Bug, Check, ChevronDown, Lightbulb, LoaderCircle, MessageSquare, ShieldCheck, X } from 'lucide-react'
 
+// Web3Forms access key for fdnyscheduler@gmail.com. Public by design: it only allows sending to that inbox.
+const WEB3FORMS_ACCESS_KEY = '70af3ea6-9c8f-46b0-8f00-25a726185cf7'
+
 type FeedbackType = 'Feature idea' | 'Bug report' | 'Something else'
 export function FeedbackModal({ onClose, context }: { onClose: () => void; context: string }) {
   const [type, setType] = useState<FeedbackType>('Feature idea')
@@ -36,12 +39,12 @@ export function FeedbackModal({ onClose, context }: { onClose: () => void; conte
     controller.current = abortController
     const timeout = setTimeout(() => abortController.abort(), 18000)
     try {
-      const response = await fetch('https://formsubmit.co/ajax/fdnyscheduler@gmail.com', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: abortController.signal,
-        body: JSON.stringify({ name: form.get('name'), email: form.get('email'), type, platform: form.get('platform'), message: message.trim(), _subject: `FDNY Mutual Tracker — ${type}`, _template: 'table', _captcha: 'false', source_page: context, _honey: form.get('_honey') }),
+        body: JSON.stringify({ access_key: WEB3FORMS_ACCESS_KEY, name: form.get('name'), email: form.get('email'), type, platform: form.get('platform'), message: message.trim(), subject: `FDNY Mutual Tracker — ${type}`, from_name: 'FDNY Mutual Tracker', source_page: context, botcheck: Boolean(form.get('_honey')) }),
       })
       const result = await response.json()
-      if (!response.ok || (result.success !== true && result.success !== 'true')) throw new Error('Submission failed')
+      if (!response.ok || result.success !== true) throw new Error('Submission failed')
       setStatus('success')
     } catch { setStatus('error') } finally { clearTimeout(timeout) }
   }
@@ -57,7 +60,7 @@ export function FeedbackModal({ onClose, context }: { onClose: () => void; conte
         <input name="_honey" type="text" tabIndex={-1} autoComplete="off" className="honeypot" aria-hidden="true" />
         {status === 'error' && <div className="form-error" role="alert">Your feedback couldn’t be sent. Please try again, or email <a href={`mailto:fdnyscheduler@gmail.com?subject=${encodeURIComponent(`FDNY Mutual Tracker — ${type}`)}&body=${encodeURIComponent(message)}`}>fdnyscheduler@gmail.com</a> directly. Your message is still here.</div>}
         <button className="button-red submit-feedback" type="submit" disabled={status === 'sending'}>{status === 'sending' ? <><LoaderCircle size={18} className="spinner" /> Sending feedback…</> : <><MessageSquare size={17} />Send feedback<ArrowRight size={17} /></>}</button>
-        <p className="form-privacy"><ShieldCheck size={15} /><span>Sent to the developer via FormSubmit. Your email is only used to reply. <a href="https://formsubmit.co/privacy" target="_blank" rel="noreferrer">Privacy policy</a></span></p>
+        <p className="form-privacy"><ShieldCheck size={15} /><span>Sent to the developer via Web3Forms. Your email is only used to reply. <a href="https://web3forms.com/privacy" target="_blank" rel="noreferrer">Privacy policy</a></span></p>
       </form>
     </>}
   </div></div>
