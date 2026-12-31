@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { ArrowRight, Bug, Check, ChevronDown, Lightbulb, LoaderCircle, MessageSquare, ShieldCheck, X } from 'lucide-react'
 
 // Web3Forms access key for fdnyscheduler@gmail.com. Public by design: it only allows sending to that inbox.
-const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE'
+const WEB3FORMS_ACCESS_KEY = '70af3ea6-9c8f-46b0-8f00-25a726185cf7'
 
 type FeedbackType = 'Feature idea' | 'Bug report' | 'Something else'
 export function FeedbackModal({ onClose, context }: { onClose: () => void; context: string }) {
