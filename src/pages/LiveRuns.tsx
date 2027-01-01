@@ -17,7 +17,7 @@ const SAMPLE_CALLS = [
 export function LiveRuns() {
   return <>
     <section className="hero-section lr-hero"><div className="container"><div className="hero-copy">
-      <p className="eyebrow hero-eyebrow"><span className="status-dot" /> <span className="hero-tencode">10-75</span> <span className="eyebrow-divider" /> NEW IN V5.0</p>
+      <p className="eyebrow hero-eyebrow"><span className="status-dot" /> <span className="hero-tencode">10-75</span> <span className="eyebrow-divider" /> NEW IN V5.3.0</p>
       <h1>STOP MONITORING<br />THE SCANNER.<br /><span className="brass-text">FOLLOW YOUR COMPANIES.</span><br /><span className="red-text">BUFF EVERY RUN LIVE.</span></h1>
       <p className="lr-lede">Pick five companies and your phone tells you when they catch a job. Or open the feed and see every run in the city as it comes in, sorted by borough.</p>
       <div className="lr-jump"><a className="button-outline button-outline--brass" href="#company-run-alerts">Company Run Alerts <ArrowDown size={16} /></a><a className="button-outline" href="#live-fdny-runs">Live FDNY Runs <ArrowDown size={16} /></a></div>
@@ -56,7 +56,7 @@ export function LiveRuns() {
       </div>
     </div></section>
 
-    <section className="download-section"><div className="container"><p className="eyebrow">LIVE RUNS COME WITH THE APP</p><h2>GET V5.0 NOW.</h2><p>Live FDNY Runs is included. Company Run Alerts is a $4.99-a-year add-on you turn on in Settings.</p><StoreButtons /><span className="download-footnote"><ShieldCheck size={14} /> Available for iPhone and Android.</span></div></section>
+    <section className="download-section"><div className="container"><p className="eyebrow">LIVE RUNS COME WITH THE APP</p><h2>GET V5.3.0 NOW.</h2><p>Live FDNY Runs is included. Company Run Alerts is a $4.99-a-year add-on you turn on in Settings.</p><StoreButtons /><span className="download-footnote"><ShieldCheck size={14} /> Available for iPhone and Android.</span></div></section>
   </>
 }
 
